@@ -14,7 +14,8 @@
   // ═══════════════════════════════════════════════════════════════
   window.THUYSMAO_CONFIG = {
     cs2: {
-      crosshairCode: 'CSGO-aBcDe-fGhIj-kLmNo-pQrSt-uVwXy',
+      crosshairCode: 'cl_crosshair_drawoutline "0"; cl_crosshair_dynamic_maxdist_splitratio "0.4"; cl_crosshair_dynamic_splitalpha_innermod "1"; cl_crosshair_dynamic_splitalpha_outermod "0.5"; cl_crosshair_dynamic_spread_limit "186"; cl_crosshair_dynamic_splitdist "7"; cl_crosshair_t "0"; cl_crosshairalpha "255"; cl_crosshaircolor_b "255"; cl_crosshaircolor_g "236"; cl_crosshaircolor_r "0"; cl_crosshairdot "0"; cl_crosshairgap "1"; cl_crosshairsize "2"; cl_crosshairstyle "4"; cl_crosshairthickness "1"; cl_crosshair_recoil "0"; cl_crosshairoutline_r "0"; cl_crosshairoutline_g "0"; cl_crosshairoutline_b "0"; cl_crosshairoutline_a "255"; cl_ironsight_dot_scale "1"; cl_ironsight_usecrosshaircolor "0"',
+      crosshairShareCode: 'CSBxyKWU2UPiLjop5TDkojtxWPatyvdFFqdtYCCazLvoie',
       sensitivity: '1.23',
       dpi: '800',
       edpi: '984',
@@ -26,11 +27,17 @@
       viewmodel: 'viewmodel_offset_x 5; viewmodel_offset_y -2; viewmodel_offset_z -2; viewmodel_fov -100',
       launchOptions: '-novid -tickrate 128 -high +fps_max 0 -nojoy',
       crosshairVisual: {
-        color: '#00ff88',
-        size: 5,
-        gap: 2,
-        thickness: 1.5,
-        dot: false
+        color: '#00ecff',
+        rgb: '0, 236, 255',
+        alpha: 255,
+        style: 4,
+        size: 2,
+        gap: 1,
+        thickness: 1,
+        outline: 0,
+        dot: false,
+        tStyle: false,
+        recoil: false
       }
     },
     gear: [
@@ -213,10 +220,10 @@
                 <span class="ch-line ch-right"></span>
               </div>
               <div class="tm-copy-meta">
-                <span class="tm-copy-label">CS2 Crosshair Code</span>
+                <span class="tm-copy-label">CS2 Crosshair (Cyan • Size 2 • Gap 1)</span>
                 <code class="tm-copy-code">${cfg.crosshairCode}</code>
               </div>
-              <button type="button" class="tm-copy-btn" data-copy-text="${cfg.crosshairCode}" data-copy-label="Crosshair Code">
+              <button type="button" class="tm-copy-btn" data-copy-text='${cfg.crosshairCode.replace(/'/g, '&#39;')}' data-copy-label="CS2 Crosshair">
                 <i class="fa-regular fa-copy"></i> Copy
               </button>
             </div>
