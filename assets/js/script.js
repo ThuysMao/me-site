@@ -1,31 +1,68 @@
+/**
+ * Main Site Orchestrator:
+ * - Orchestrates 3 bespoke layout intros:
+ *   1) OG Version (#shinkai-intro): Makoto Shinkai Rain & Poem + Water Ripple
+ *   2) Bento Dashboard (#bento-intro): Spatial Frosted Glass Lockscreen + Staggered Tile Spring
+ *   3) Esports HUD (#esports-intro): CS2/FACEIT Tactical Calibration + Split Blast-Door Shutters
+ * - Supports ?skipIntro=1 when switching between layouts
+ * - Clocks (Top HUD & Footer Timezone)
+ * - Lenis Smooth Scroll + Custom Dot Scrollbar
+ * - Gear & CS2 Modal Controller
+ */
 document.addEventListener('DOMContentLoaded', function () {
-  const introEl = document.getElementById('shinkai-intro');
+  const shinkaiIntro = document.getElementById('shinkai-intro');
+  const bentoIntro = document.getElementById('bento-intro');
+  const esportsIntro = document.getElementById('esports-intro');
+  const activeIntro = shinkaiIntro || bentoIntro || esportsIntro;
+
   const skipBtn = document.getElementById('skip-button');
   const blurredBox = document.getElementById('blurred-box');
-  const videoBackground = document.getElementById('myVideo');
-  const audioBackground = document.getElementById('myAudio');
-  const links = document.querySelector('.links');
+  const mainRevealItems = document.querySelectorAll('[data-reveal-after-intro]');
+  const gameBadges = document.querySelectorAll('.faceit, .premier, .valorant');
+
+  const params = new URLSearchParams(window.location.search);
+  const shouldSkipIntro = params.get('skipIntro') === '1';
+  if (shouldSkipIntro && window.history && window.history.replaceState) {
+    params.delete('skipIntro');
+    const qs = params.toString();
+    const cleanUrl = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
+    window.history.replaceState(null, '', cleanUrl);
+  }
+
   let introDone = false;
+  let musicStarted = false;
   let timers = [];
-
-  if (links) links.classList.remove('links--visible');
-  if (blurredBox) blurredBox.style.display = 'none';
-
-  const gameBadges = document.querySelectorAll('.faceit, .premier, .valorant, .csgo');
-  gameBadges.forEach(el => {
-    el.style.display = 'none';
-    el.style.opacity = '0';
-  });
-
-  if (videoBackground) videoBackground.pause();
-  if (audioBackground) audioBackground.pause();
-
-  // 1. 🌧️ Shinkai Rain Canvas Simulation
-  const canvas = document.getElementById('shinkai-rain');
   let rainAnimId = null;
-  if (canvas) {
+  let espBootAnimId = null;
+  let bentoClockInterval = null;
+  let lenisInitialized = false;
+
+  function triggerMusicOnce() {
+    if (musicStarted) return;
+    musicStarted = true;
+    if (window.startMusicWithRandom) {
+      window.startMusicWithRandom();
+    }
+  }
+
+  // Hide main elements before intro completes (unless skipping)
+  if (!shouldSkipIntro && activeIntro) {
+    if (shinkaiIntro && blurredBox) {
+      blurredBox.style.opacity = '0';
+    }
+    mainRevealItems.forEach((el) => {
+      el.style.opacity = '0';
+    });
+    gameBadges.forEach((el) => {
+      el.style.opacity = '0';
+    });
+  }
+
+  // 1A. 🌧️ OG Version — Shinkai Rain Canvas Simulation
+  const canvas = document.getElementById('shinkai-rain');
+  if (shinkaiIntro && canvas && !shouldSkipIntro) {
     const ctx = canvas.getContext('2d');
-    let drops = [];
+    const drops = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -40,8 +77,7 @@ document.addEventListener('DOMContentLoaded', function () {
         y: Math.random() * canvas.height,
         l: Math.random() * 18 + 12,
         xs: -1.2 + Math.random() * -0.5,
-        ys: 6 + Math.random() * 5,
-        a: Math.random() * 0.28 + 0.1
+        ys: 6 + Math.random() * 5
       });
     }
 
@@ -49,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (introDone) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(167, 243, 208, 0.4)';
+      ctx.strokeStyle = 'rgba(167, 243, 208, 0.38)';
 
       for (let i = 0; i < drops.length; i++) {
         const d = drops[i];
@@ -70,159 +106,289 @@ document.addEventListener('DOMContentLoaded', function () {
     drawRain();
   }
 
-  // 2. 🎬 Cinematic Line Reveal Sequence
-  function playCinematicIntro() {
-    introDone = false;
-    if (introEl) introEl.classList.remove('done');
+  // 1B. 🧊 Bento Dashboard — Live Lockscreen Clock Updater
+  function updateBentoIntroClock() {
+    const clockEl = document.getElementById('bento-intro-clock');
+    const dateEl = document.getElementById('bento-intro-date');
+    if (!clockEl && !dateEl) return;
 
-    ['s-badge', 'sl-0', 'sl-1', 'sl-2', 'sl-3', 's-author'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('revealed', 'visible');
-    });
-
-    timers.push(setTimeout(() => document.getElementById('s-badge')?.classList.add('visible'), 300));
-    timers.push(setTimeout(() => document.getElementById('sl-0')?.classList.add('revealed'), 900));
-    timers.push(setTimeout(() => document.getElementById('sl-1')?.classList.add('revealed'), 1900));
-    timers.push(setTimeout(() => document.getElementById('sl-2')?.classList.add('revealed'), 2900));
-    timers.push(setTimeout(() => document.getElementById('sl-3')?.classList.add('revealed'), 3900));
-    timers.push(setTimeout(() => document.getElementById('s-author')?.classList.add('visible'), 4700));
-
-    // Không tự động kết thúc: người dùng bắt buộc click chuột hoặc nhấn phím Space để vào
+    const now = new Date();
+    try {
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('en-GB', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+      if (dateEl) {
+        const parts = new Intl.DateTimeFormat('vi-VN', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          weekday: 'long',
+          day: '2-digit',
+          month: '2-digit'
+        }).format(now);
+        dateEl.textContent = `${parts.toUpperCase()} • UTC+7 HO CHI MINH`;
+      }
+    } catch (_) {
+      if (clockEl) {
+        clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+    }
   }
 
-  // 3. 💧 Finish & Transition to Main Site (Realistic Water Ripple & Glass Awaken)
+  // 2. 🎬 Play Active Layout Intro Sequence
+  function playActiveIntro() {
+    if (!activeIntro) {
+      revealMainSite(true);
+      return;
+    }
+    introDone = false;
+    activeIntro.classList.remove('done');
+
+    // A) OG Version — Shinkai Poem Sequence
+    if (shinkaiIntro) {
+      ['s-badge', 'sl-0', 'sl-1', 'sl-2', 'sl-3', 's-author'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('revealed', 'visible');
+      });
+
+      timers.push(setTimeout(() => document.getElementById('s-badge')?.classList.add('visible'), 280));
+      timers.push(setTimeout(() => document.getElementById('sl-0')?.classList.add('revealed'), 850));
+      timers.push(setTimeout(() => document.getElementById('sl-1')?.classList.add('revealed'), 1800));
+      timers.push(setTimeout(() => document.getElementById('sl-2')?.classList.add('revealed'), 2750));
+      timers.push(setTimeout(() => document.getElementById('sl-3')?.classList.add('revealed'), 3700));
+      timers.push(setTimeout(() => document.getElementById('s-author')?.classList.add('visible'), 4500));
+      return;
+    }
+
+    // B) Bento Dashboard — Spatial Glass Lockscreen Sequence
+    if (bentoIntro) {
+      updateBentoIntroClock();
+      bentoClockInterval = setInterval(updateBentoIntroClock, 1000);
+
+      timers.push(setTimeout(() => document.getElementById('bento-island')?.classList.add('visible'), 80));
+      timers.push(setTimeout(() => document.getElementById('bento-lock-hero')?.classList.add('visible'), 180));
+      timers.push(setTimeout(() => document.getElementById('bento-lock-card')?.classList.add('visible'), 300));
+      timers.push(setTimeout(() => document.getElementById('bento-unlock-pill')?.classList.add('visible'), 430));
+      return;
+    }
+
+    // C) Esports HUD — Rapid Tactical Calibration & Crosshair Lock-On
+    if (esportsIntro) {
+      const hudCard = document.getElementById('esp-intro-hud');
+      const reticle = document.getElementById('esp-reticle');
+      const pctEl = document.getElementById('esp-boot-pct');
+      const barEl = document.getElementById('esp-boot-bar');
+      const statusEl = document.getElementById('esp-boot-status');
+
+      timers.push(setTimeout(() => hudCard?.classList.add('visible'), 60));
+
+      const duration = 960;
+      const start = performance.now();
+
+      function stepCalibration(now) {
+        if (introDone) return;
+        const progress = Math.min(1, (now - start) / duration);
+        // Smooth ease-out curve for tactical percentage readout
+        const eased = 1 - Math.pow(1 - progress, 2.4);
+        const pct = Math.round(eased * 100);
+
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+
+        if (pct >= 55 && reticle && !reticle.classList.contains('calibrated')) {
+          reticle.classList.add('calibrated');
+          if (statusEl) statusEl.textContent = 'CALIBRATING CROSSHAIR & FACEIT ELO...';
+        }
+
+        if (progress < 1) {
+          espBootAnimId = requestAnimationFrame(stepCalibration);
+        } else {
+          if (statusEl) statusEl.textContent = 'ALL SYSTEMS LOCKED // MATCH READY';
+          hudCard?.classList.add('ready');
+        }
+      }
+
+      espBootAnimId = requestAnimationFrame(stepCalibration);
+    }
+  }
+
+  // 3. ✨ Finish Intro & Transition to Main Layout
   function finishIntro(originX, originY) {
     if (introDone) return;
     introDone = true;
-    timers.forEach(t => clearTimeout(t));
+
+    timers.forEach((t) => clearTimeout(t));
+    if (bentoClockInterval) clearInterval(bentoClockInterval);
+    if (espBootAnimId) cancelAnimationFrame(espBootAnimId);
+    document.removeEventListener('keydown', onIntroKeydown);
+
+    // Unlock background audio synchronously inside user gesture
+    triggerMusicOnce();
 
     const posX = typeof originX === 'number' ? originX : window.innerWidth / 2;
     const posY = typeof originY === 'number' ? originY : window.innerHeight / 2;
 
-    if (introEl) {
-      // Primary shockwave ring (Vòng gờ sóng chính)
-      const wave1 = document.createElement('div');
-      wave1.classList.add('soundwave-ring');
-      wave1.style.left = posX + 'px';
-      wave1.style.top = posY + 'px';
-      introEl.appendChild(wave1);
-
-      // Secondary harmonic ring (Gợn sóng thứ 2 sau 140ms)
-      setTimeout(() => {
-        const wave2 = document.createElement('div');
-        wave2.classList.add('soundwave-ring', 'harmonic');
-        wave2.style.left = posX + 'px';
-        wave2.style.top = posY + 'px';
-        introEl.appendChild(wave2);
-      }, 140);
-
-      // Tertiary echo ring (Gợn sóng phụ thứ 3 sau 280ms)
-      setTimeout(() => {
-        const wave3 = document.createElement('div');
-        wave3.classList.add('soundwave-ring', 'echo');
-        wave3.style.left = posX + 'px';
-        wave3.style.top = posY + 'px';
-        introEl.appendChild(wave3);
-      }, 280);
-    }
-
-    // Poem lines scatter outward as wave expands
-    const lines = document.querySelectorAll('.s-line');
-    lines.forEach((l, idx) => {
-      setTimeout(() => l?.classList.add('soundwave-disperse'), idx * 60);
-    });
-
-    // Fade out skip button
     if (skipBtn) {
-      skipBtn.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
       skipBtn.style.opacity = '0';
       skipBtn.style.transform = 'translateY(-4px)';
-      setTimeout(() => skipBtn.style.display = 'none', 400);
+      setTimeout(() => {
+        skipBtn.style.display = 'none';
+      }, 360);
     }
 
-    // Immediately trigger smooth cinema curtain opening and intro fade-out (180ms delay)
-    setTimeout(() => {
-      if (introEl) introEl.classList.add('done');
-      revealMainSite();
-    }, 180);
+    // A) OG Version Exit (Water Ripples + Poem Dispersion)
+    if (shinkaiIntro) {
+      ['', 'harmonic', 'echo'].forEach((cls, idx) => {
+        setTimeout(() => {
+          const wave = document.createElement('div');
+          wave.className = cls ? `soundwave-ring ${cls}` : 'soundwave-ring';
+          wave.style.left = `${posX}px`;
+          wave.style.top = `${posY}px`;
+          shinkaiIntro.appendChild(wave);
+        }, idx * 140);
+      });
 
-    // After animation finishes, stop rain animation and unmount intro container from GPU
-    setTimeout(() => {
-      if (rainAnimId) cancelAnimationFrame(rainAnimId);
-      if (introEl) introEl.style.display = 'none';
-    }, 1600);
+      document.querySelectorAll('.s-line').forEach((l, idx) => {
+        setTimeout(() => l.classList.add('soundwave-disperse'), idx * 60);
+      });
+
+      setTimeout(() => {
+        shinkaiIntro.classList.add('done');
+        revealMainSite(false);
+      }, 180);
+
+      setTimeout(() => {
+        if (rainAnimId) cancelAnimationFrame(rainAnimId);
+        shinkaiIntro.style.display = 'none';
+      }, 1550);
+      return;
+    }
+
+    // B) Bento Dashboard Exit (Dynamic Island Unlock + Glass Shockwave + Tile Spring)
+    if (bentoIntro) {
+      const island = document.getElementById('bento-island');
+      const lockIcon = document.getElementById('bento-lock-icon');
+      if (island) island.classList.add('unlocked');
+      if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open';
+
+      const wave = document.createElement('div');
+      wave.className = 'bento-unlock-wave';
+      wave.style.left = `${posX}px`;
+      wave.style.top = `${posY}px`;
+      bentoIntro.appendChild(wave);
+
+      setTimeout(() => {
+        bentoIntro.classList.add('done');
+        revealMainSite(false);
+      }, 130);
+
+      setTimeout(() => {
+        bentoIntro.style.display = 'none';
+      }, 1020);
+      return;
+    }
+
+    // C) Esports HUD Exit (Target Lock Ping + Split Armored Shutters)
+    if (esportsIntro) {
+      const hudCard = document.getElementById('esp-intro-hud');
+      const reticle = document.getElementById('esp-reticle');
+      const pctEl = document.getElementById('esp-boot-pct');
+      const barEl = document.getElementById('esp-boot-bar');
+      const statusEl = document.getElementById('esp-boot-status');
+
+      if (pctEl) pctEl.textContent = '100%';
+      if (barEl) barEl.style.width = '100%';
+      if (statusEl) statusEl.textContent = 'LOCKED ON // ENTERING ARENA';
+      reticle?.classList.add('calibrated');
+      hudCard?.classList.add('ready');
+
+      const ping = document.createElement('div');
+      ping.className = 'esp-lock-ping';
+      ping.style.left = `${posX}px`;
+      ping.style.top = `${posY}px`;
+      esportsIntro.appendChild(ping);
+
+      setTimeout(() => {
+        esportsIntro.classList.add('done');
+        revealMainSite(false);
+      }, 90);
+
+      setTimeout(() => {
+        esportsIntro.style.display = 'none';
+      }, 960);
+    }
   }
 
-  function revealMainSite() {
-    if (window.startMusicWithRandom) window.startMusicWithRandom();
-    if (window.showMediaToggle) window.showMediaToggle();
+  function revealMainSite(instant) {
+    if (!instant) {
+      triggerMusicOnce();
+    }
 
-    document.body.classList.add(localStorage.getItem('site-theme') || 'dark-glass', 'allow-scroll');
+    const activeTheme = localStorage.getItem('site-theme') || 'dark-glass';
+    document.body.classList.add(activeTheme, 'allow-scroll', 'site-revealed');
 
-    // Smooth GPU emergence of Blurred Box Profile with Glass Awaken pulse
     if (blurredBox) {
-      blurredBox.style.opacity = '0';
-      blurredBox.style.transform = 'translate(-50%, -50%) perspective(1000px) scale(0.95)';
-      blurredBox.style.display = 'block';
-
-      requestAnimationFrame(() => {
+      if (instant || !shinkaiIntro) {
+        blurredBox.style.opacity = '1';
+        blurredBox.classList.add('theme-ready');
+      } else {
+        blurredBox.style.opacity = '0';
+        blurredBox.style.transform = 'perspective(1000px) scale(0.96)';
         requestAnimationFrame(() => {
-          blurredBox.classList.add('glass-awaken-pulse');
-          blurredBox.style.transition = 'opacity 1.35s cubic-bezier(0.12, 0.8, 0.25, 1), transform 1.35s cubic-bezier(0.12, 0.8, 0.25, 1)';
-          blurredBox.style.opacity = '1';
-          blurredBox.style.transform = 'translate(-50%, -50%) perspective(1000px) scale(1)';
-          blurredBox.classList.add('theme-ready');
-
-          setTimeout(() => {
-            blurredBox.classList.remove('glass-awaken-pulse');
-            blurredBox.style.transition = '';
-            blurredBox.style.transform = '';
-          }, 1450);
+          requestAnimationFrame(() => {
+            blurredBox.classList.add('glass-awaken-pulse', 'theme-ready');
+            blurredBox.style.transition = 'opacity 1.2s cubic-bezier(0.12, 0.8, 0.25, 1), transform 1.2s cubic-bezier(0.12, 0.8, 0.25, 1)';
+            blurredBox.style.opacity = '1';
+            blurredBox.style.transform = 'perspective(1000px) scale(1)';
+            setTimeout(() => {
+              blurredBox.classList.remove('glass-awaken-pulse');
+              blurredBox.style.transition = '';
+              blurredBox.style.transform = '';
+            }, 1350);
+          });
         });
+      }
+    }
+
+    mainRevealItems.forEach((el) => {
+      el.style.transition = instant ? 'none' : 'opacity 0.65s ease';
+      el.style.opacity = '1';
+    });
+
+    // Staggered spring entrance for Bento tiles
+    if (!instant && bentoIntro) {
+      const bentoTargets = document.querySelectorAll('.bento-topbar, .bento-card');
+      bentoTargets.forEach((tile, idx) => {
+        tile.style.animationDelay = `${idx * 50}ms`;
+        tile.classList.add('bento-stagger-enter');
+        setTimeout(() => {
+          tile.classList.remove('bento-stagger-enter');
+          tile.style.animationDelay = '';
+        }, 900 + idx * 50);
       });
     }
 
-    const githubLinkButton = document.getElementById('github-link-button');
-    if (githubLinkButton) {
-      githubLinkButton.style.opacity = '0';
-      githubLinkButton.style.display = 'block';
-      setTimeout(() => {
-        githubLinkButton.style.transition = 'opacity 0.8s ease';
-        githubLinkButton.style.opacity = '1';
-      }, 150);
+    // Staggered tactical snap-in for Esports HUD panels
+    if (!instant && esportsIntro) {
+      const espTargets = document.querySelectorAll('.esports-hud-bar, .esp-panel');
+      espTargets.forEach((panel, idx) => {
+        panel.style.animationDelay = `${100 + idx * 55}ms`;
+        panel.classList.add('esp-stagger-enter');
+        setTimeout(() => {
+          panel.classList.remove('esp-stagger-enter');
+          panel.style.animationDelay = '';
+        }, 850 + idx * 55);
+      });
     }
 
-    const scrollContainer = document.getElementById('scroll-container');
-    if (scrollContainer) {
-      scrollContainer.style.opacity = '0';
-      scrollContainer.style.display = 'inline-block';
+    gameBadges.forEach((badge, idx) => {
       setTimeout(() => {
-        scrollContainer.style.transition = 'opacity 0.8s ease';
-        scrollContainer.style.opacity = '1';
-        const marquee = scrollContainer.querySelector('marquee');
-        if (marquee && typeof marquee.start === 'function') {
-          marquee.stop();
-          setTimeout(() => marquee.start(), 50);
-        }
-      }, 150);
-    }
-
-    if (links) {
-      links.style.opacity = '0';
-      links.classList.add('links--visible');
-      setTimeout(() => {
-        links.style.transition = 'opacity 0.8s ease';
-        links.style.opacity = '1';
-      }, 150);
-    }
-
-    gameBadges.forEach(badge => {
-      badge.style.opacity = '0';
-      badge.style.display = 'flex';
-      setTimeout(() => {
-        badge.style.transition = 'opacity 0.8s ease, transform 0.4s ease';
+        badge.style.transition = instant ? 'none' : 'opacity 0.75s ease, transform 0.45s ease';
         badge.style.opacity = '1';
-      }, 150);
+      }, instant ? 0 : 120 + idx * 90);
     });
 
     initFooterClocks();
@@ -230,72 +396,44 @@ document.addEventListener('DOMContentLoaded', function () {
     window.dispatchEvent(new CustomEvent('terminalDone'));
   }
 
-  // 🕒 Live footer clocks
-  function initFooterClocks() {
-    const timeHcm = document.getElementById('time-hcm');
-    if (!timeHcm) return;
-
-    function updateFooterClocks() {
-      const now = new Date();
-      try {
-        timeHcm.textContent = now.toLocaleTimeString('en-US', {
-          timeZone: 'Asia/Ho_Chi_Minh',
-          hour12: false,
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        });
-      } catch (e) {
-        console.error("Error setting Ha Noi time:", e);
-      }
-    }
-
-    updateFooterClocks();
-    setInterval(updateFooterClocks, 1000);
-  }
-
-  // 🎮 Event Listeners for Skip / Awaken (Passing coordinate for natural ripples)
-  if (skipBtn) {
-    skipBtn.addEventListener('click', (e) => {
-      finishIntro(e.clientX, e.clientY);
-    });
-  }
-
-  if (introEl) {
-    introEl.addEventListener('click', (e) => {
-      if (!e.target.closest('#skip-button')) {
-        finishIntro(e.clientX, e.clientY);
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
+  function onIntroKeydown(e) {
+    if (introDone) return;
     if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
       e.preventDefault();
       finishIntro(window.innerWidth / 2, window.innerHeight / 2);
     }
-  });
-
-  // Start sequence
-  playCinematicIntro();
-
-  // 🎨 ASCII
-  function getAsciiArt() {
-    return `
-           
-  `;
   }
 
-  // 🔊 Giới hạn âm lượng
-  const audio = document.getElementById("myAudio");
-  function limitVolume(volume) {
-    audio.volume = Math.min(volume, 1);
+  if (shouldSkipIntro) {
+    introDone = true;
+    if (activeIntro) activeIntro.style.display = 'none';
+    if (skipBtn) skipBtn.style.display = 'none';
+    revealMainSite(true);
+    // Start audio on first click anywhere since browser blocks autoplay on fresh navigation
+    const unlockAudioOnce = () => {
+      triggerMusicOnce();
+      document.removeEventListener('click', unlockAudioOnce);
+    };
+    document.addEventListener('click', unlockAudioOnce, { once: true });
+  } else if (activeIntro) {
+    if (skipBtn) {
+      skipBtn.addEventListener('click', (e) => finishIntro(e.clientX, e.clientY));
+    }
+    activeIntro.addEventListener('click', (e) => {
+      if (!e.target.closest('#skip-button')) {
+        finishIntro(e.clientX, e.clientY);
+      }
+    });
+    document.addEventListener('keydown', onIntroKeydown);
+    playActiveIntro();
+  } else {
+    revealMainSite(true);
   }
-  limitVolume(1);
 
-
-  // 🕒 Đồng hồ
+  // 4. 🕒 Live Clocks (Top HUD & Footer Timezone)
   function updateClock() {
+    const clockEl = document.getElementById('clock-date');
+    if (!clockEl) return;
     const now = new Date();
     let hours = now.getHours();
     const minutes = now.getMinutes();
@@ -304,37 +442,61 @@ document.addEventListener('DOMContentLoaded', function () {
     hours = hours % 12 || 12;
     const time = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} ${ampm}`;
     const date = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-    document.getElementById('clock-date').textContent = `${time} | ${date}`;
+    clockEl.textContent = `${time}  •  ${date}`;
   }
-  setInterval(updateClock, 1000);
   updateClock();
+  setInterval(updateClock, 1000);
 
-  // 🚫 Chặn kéo thả hình ảnh
-  document.addEventListener('dragstart', function (e) {
-    if (e.target.tagName === 'IMG') {
-      e.preventDefault();
+  function initFooterClocks() {
+    const timeEls = document.querySelectorAll('#time-hcm, [data-live-hcm-time]');
+    if (!timeEls.length) return;
+
+    function tick() {
+      const now = new Date();
+      try {
+        const formatted = now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        timeEls.forEach((el) => {
+          el.textContent = formatted;
+        });
+      } catch (_) {}
     }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // 5. 🚫 Prevent image dragging
+  document.addEventListener('dragstart', (e) => {
+    if (e.target.tagName === 'IMG') e.preventDefault();
   });
 
-  // 📜 Hiệu ứng fade mượt khi cuộn trang
-  window.addEventListener('scroll', function () {
-    const elements = document.querySelectorAll('.faceit, .premier, .valorant, .csgo, #scroll-container, #media-toggle-buttons');
-    if (window.scrollY > 50) {
-      elements.forEach(el => el.classList.add('scrolled-out'));
-    } else {
-      elements.forEach(el => el.classList.remove('scrolled-out'));
-    }
-  });
+  // 6. 📜 Fade fixed side telemetry on desktop scroll
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (window.innerWidth <= 1200) return;
+      const fadeTargets = document.querySelectorAll('.game-stats-floating, #scroll-container');
+      const scrolled = window.scrollY > 65;
+      fadeTargets.forEach((el) => el.classList.toggle('scrolled-out', scrolled));
+    },
+    { passive: true }
+  );
 
-  // 🖱️ Lenis Smooth Scroll (khởi tạo sau khi terminal xong)
+  // 7. 🖱️ Lenis Smooth Scroll + Custom Dot Scrollbar (OG Version only)
   function initLenis() {
-    if (typeof Lenis === 'undefined') return;
+    if (lenisInitialized || typeof Lenis === 'undefined') return;
+    if (!shinkaiIntro && !document.querySelector('.dot-scrollbar')) return;
+    lenisInitialized = true;
 
     const lenis = new Lenis({
       lerp: 0.1,
       smoothWheel: true,
-      smoothTouch: true,
-      syncTouch: true,
+      smoothTouch: false,
       normalizeWheel: true
     });
 
@@ -342,26 +504,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const scrollbarDot = document.querySelector('.scrollbar-dot');
     let scrollTimeout;
 
-    // Hiển thị scrollbar ngay khi terminal kết thúc
     if (dotScrollbar) {
       dotScrollbar.classList.add('is-scrolling');
-      scrollTimeout = setTimeout(() => {
-        dotScrollbar.classList.remove('is-scrolling');
-      }, 1500);
+      scrollTimeout = setTimeout(() => dotScrollbar.classList.remove('is-scrolling'), 1400);
     }
 
     lenis.on('scroll', (e) => {
       if (dotScrollbar && scrollbarDot) {
         dotScrollbar.classList.add('is-scrolling');
         clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          dotScrollbar.classList.remove('is-scrolling');
-        }, 1000);
-
-        const maxScroll = e.limit;
-        const currentScroll = e.scroll;
-        const percentage = maxScroll > 0 ? (currentScroll / maxScroll) * 100 : 0;
-        scrollbarDot.style.top = `${percentage}%`;
+        scrollTimeout = setTimeout(() => dotScrollbar.classList.remove('is-scrolling'), 900);
+        const pct = e.limit > 0 ? (e.scroll / e.limit) * 100 : 0;
+        scrollbarDot.style.top = `${pct}%`;
       }
     });
 
@@ -372,33 +526,33 @@ document.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(raf);
   }
 
-  // 🌙 Footer Theme Toggle
-  const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const themeIcon = document.getElementById('theme-icon');
-  const siteFooter = document.querySelector('.site-footer');
+  // 8. 🎛️ Gear & CS2 Modal Controller (for Version 1)
+  const gearModal = document.getElementById('gear-config-modal');
+  if (gearModal) {
+    document.querySelectorAll('[data-open-gear-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gearModal.classList.add('open');
+        gearModal.setAttribute('aria-hidden', 'false');
+      });
+    });
 
-  if (themeToggleBtn && siteFooter) {
-    const savedTheme = localStorage.getItem('footer-theme');
-    if (savedTheme === 'dark') {
-      siteFooter.classList.add('dark-theme');
-      themeIcon.classList.remove('fa-moon');
-      themeIcon.classList.add('fa-sun');
-    }
+    gearModal.addEventListener('click', (e) => {
+      if (e.target === gearModal || e.target.closest('[data-close-gear-modal]')) {
+        gearModal.classList.remove('open');
+        gearModal.setAttribute('aria-hidden', 'true');
+      }
+    });
 
-    themeToggleBtn.addEventListener('click', () => {
-      siteFooter.classList.toggle('dark-theme');
-      const isDark = siteFooter.classList.contains('dark-theme');
-
-      if (isDark) {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-        localStorage.setItem('footer-theme', 'dark');
-      } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-        localStorage.setItem('footer-theme', 'light');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && gearModal.classList.contains('open')) {
+        gearModal.classList.remove('open');
+        gearModal.setAttribute('aria-hidden', 'true');
       }
     });
   }
 
+    // Theme toggle is handled globally by site-enhancements.js (window.applyColorMode)
+    if (window.applyColorMode && window.getEffectiveColorMode) {
+      window.applyColorMode(window.getEffectiveColorMode(), false, false);
+    }
 });
