@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-mode">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f5f9">
+  <script>
+    if (localStorage.getItem('tm-theme-bento') === 'dark') {
+      document.documentElement.classList.remove('light-mode');
+    }
+  </script>
+  <title>THUYSMAO — Bento Dashboard</title>
+  <meta name="description"
+    content="ThuysMao Bento Dashboard — Trạng thái Discord thời gian thực, CS2 Faceit Level 10, Valorant Immortal 3, Cấu hình CS2 & Gaming Gear.">
+  <meta name="robots" content="index, follow">
+
+  <!-- DevTools Protection (chỉ bật trên domain thật) -->
+  <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
+  <script>
+    if (window.DisableDevtool && !['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+      window.DisableDevtool();
+    }
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=MedievalSharp&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./assets/css/bento.css?v=24">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=10">
+
+  <link rel="icon" type="image/png" href="./assets/favico/icon.png">
+</head>
+
+<body class="light-mode">
+  <!-- 🧊 BENTO SPATIAL GLASS LOCKSCREEN INTRO -->
+  <div id="bento-intro" role="dialog" aria-label="Màn hình chờ Bento Dashboard">
+    <div class="bento-intro-aurora aurora-1"></div>
+    <div class="bento-intro-aurora aurora-2"></div>
+    <div class="bento-intro-aurora aurora-3"></div>
+    <div class="bento-intro-grid"></div>
+
+    <button id="skip-button" type="button">𝚜𝚔𝚒𝚙</button>
+
+    <div class="bento-lock-stage">
+      <!-- Dynamic Island Status Pill -->
+      <div class="bento-island" id="bento-island">
+        <span class="bento-island-dot"></span>
+        <span class="bento-island-label">BENTO OS • WORKSPACE</span>
+        <span class="bento-island-sep"></span>
+        <i class="fa-solid fa-lock" id="bento-lock-icon"></i>
+      </div>
+
+      <!-- Live Lockscreen Digital Clock -->
+      <div class="bento-lock-hero" id="bento-lock-hero">
+        <div class="bento-lock-date" id="bento-intro-date">THỨ SÁU • UTC+7 HO CHI MINH</div>
+        <div class="bento-lock-clock" id="bento-intro-clock">--:--</div>
+      </div>
+
+      <!-- Frosted Glass Identity & Widget Preview Card -->
+      <div class="bento-lock-card" id="bento-lock-card">
+        <div class="bento-lock-user">
+          <div class="bento-lock-avatar-wrap">
+            <img src="./assets/pfp/maomao.jpg" alt="ThuysMao">
+            <span class="bento-lock-status-dot"></span>
+          </div>
+          <div class="bento-lock-meta">
+            <strong>ThuysMao</strong>
+            <span>Personal Bento Dashboard • 6 Modules Ready</span>
+          </div>
+        </div>
+
+        <div class="bento-lock-widgets">
+          <div class="bento-mini-pill">
+            <i class="fa-brands fa-discord"></i>
+            <span>Live Presence</span>
+          </div>
+          <div class="bento-mini-pill">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Lvl 10 • 29K</span>
+          </div>
+          <div class="bento-mini-pill">
+            <i class="fa-solid fa-sliders"></i>
+            <span>CS2 &amp; Gear</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlock Prompt Capsule -->
+      <div class="bento-unlock-pill" id="bento-unlock-pill">
+        <i class="fa-solid fa-fingerprint"></i>
+        <span>Nhấn <strong>Space</strong> hoặc <strong>Click</strong> để mở Dashboard</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Backdrop + Audio -->
+  <div class="bento-backdrop-tint"></div>
+  <audio id="myAudio" preload="metadata"></audio>
+
+  <div class="bento-wrapper" data-reveal-after-intro>
+    <!-- Top Dashboard Header -->
+    <header class="bento-topbar">
+      <div class="bento-brand">
+        <img src="./assets/pfp/darklogo.png" alt="ThuysMao" class="logo-light-theme">
+        <img src="./assets/pfp/whitelogo.png" alt="ThuysMao" class="logo-dark-theme">
+        <div class="bento-live-pill">
+          <span class="bento-live-dot"></span>
+          <span>UTC+7</span>
+          <strong id="time-hcm">--:--:--</strong>
+          <span style="opacity:0.55;">Ho Chi Minh</span>
+        </div>
+      </div>
+
+      <div class="bento-topbar-right">
+        <button type="button" class="bento-chip-link" data-toggle-color-mode>
+          <i class="fa-solid fa-moon"></i>
+          <span data-theme-label>Tối</span>
+        </button>
+        <a href="./assets/music/checkthisout.mp4" download class="bento-chip-link">
+          <img src="./assets/pfp/smile.png" alt="Smile" height="16">
+          <span>Ấn vào đây đi có cái hay lắm</span>
+        </a>
+        <a href="https://github.com/ThuysMao/me-site" target="_blank" rel="noopener noreferrer" class="bento-chip-link">
+          <i class="fa-brands fa-github"></i>
+          <span>Source Code</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 12-Column Bento Grid -->
+    <main class="bento-grid">
+      <!-- TILE 1: IDENTITY & SOCIAL LINKS (5 cols) -->
+      <section id="blurred-box" data-lock-theme class="bento-card span-profile" aria-label="Hồ sơ cá nhân">
+        <div id="discord-profile-effect" class="discord-profile-effect" aria-hidden="true"></div>
+        <div id="profile-banner" class="bento-banner"></div>
+
+        <div class="bento-profile-inner">
+          <div class="bento-avatar-row">
+            <div class="profile-picture-container">
+              <img id="profile-picture" src="./assets/pfp/maomao.jpg" alt="ThuysMao Avatar">
+              <img id="avatar-frame" src="" alt="Discord Frame">
+              <div id="discord-sync-indicator" class="sync-indicator"><i class="fab fa-discord"></i></div>
+
+              <div id="custom-status-bubble" class="custom-status-hidden">
+                <img id="custom-status-emoji" src="" alt="emoji" class="custom-status-hidden">
+                <span id="custom-status-text"></span>
+              </div>
+            </div>
+
+            <div class="badges-container">
+              <img src="./assets/badge/nitro.png" alt="Discord Nitro">
+              <img src="./assets/badge/f9f14cb0-9829-4556-a144-94b0aa0d508a.webp" alt="Orb Profile Badge">
+              <img src="./assets/badge/1837-evolving-badge-nitro-24-months.png" alt="24 Month Nitro Boost">
+              <img src="./assets/badge/completed-a-quest.png" alt="Quest Completed">
+              <img src="./assets/badge/discord.png" alt="Early Supporter">
+              <img src="./assets/badge/Discord_Partner_Server_Owner_Badge.png" alt="Partnered Server Owner">
+              <img src="./assets/badge/active-developer.png" alt="Active Developer">
+            </div>
+          </div>
+
+          <p id="username-container">
+            <span id="username">ThuysMão</span><span id="typing-cursor">|</span>
+          </p>
+
+          <p class="bento-bio-line">
+            Competitive FPS Player • CS2 Faceit Level 10 &amp; Premier 29K+ • Kusuriya no Hitorigoto Enthusiast.
+          </p>
+
+          <div class="bento-socials-grid">
+            <a href="https://discord.com/users/985537688159522847" target="_blank" rel="noopener noreferrer"
+              class="bento-social-pill">
+              <i class="fa-brands fa-discord"></i><span>@thuysmao</span>
+            </a>
+            <a href="mailto:work@thuysmao.com" class="bento-social-pill">
+              <i class="fa-regular fa-envelope"></i><span>Email</span>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561199881574505" target="_blank" rel="noopener noreferrer"
+              class="bento-social-pill" data-tooltip="Steam Main Account">
+              <i class="fa-brands fa-steam"></i><span>Main Acc</span>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561198755713182" target="_blank" rel="noopener noreferrer"
+              class="bento-social-pill" data-tooltip="Steam Second Account">
+              <i class="fa-brands fa-steam"></i><span>2nd Acc</span>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561198274802591" target="_blank" rel="noopener noreferrer"
+              class="bento-social-pill" data-tooltip="Steam Faceit Account">
+              <i class="fa-brands fa-steam"></i><span>Faceit Acc</span>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561198395580053" target="_blank" rel="noopener noreferrer"
+              class="bento-social-pill" data-tooltip="Steam Premier Account">
+              <i class="fa-brands fa-steam"></i><span>Premier Acc</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 2: LIVE DISCORD & SPOTIFY (4 cols) -->
+      <section class="bento-card span-discord" aria-label="Discord Trực Tiếp">
+        <div class="bento-card-header">
+          <span class="bento-kicker"><i class="fa-brands fa-discord"></i> Live Presence</span>
+          <span class="bento-ws-pill"><span class="bento-ws-dot"></span>REALTIME</span>
+        </div>
+
+        <div class="discord-widget">
+          <!-- Unified Discord Profile Card: Avatar/Name + Scrollable Bio / Joined / Connections -->
+          <div class="discord-profile-details" id="discord-profile-details">
+            <div class="discord-content">
+              <div class="discord-icon">
+                <img id="discord-avatar" src="./assets/pfp/maomao.jpg" alt="Discord Avatar">
+                <span id="discord-status-dot" class="status-offline"></span>
+              </div>
+              <div class="discord-meta">
+                <div class="discord-name-wrapper">
+                  <b id="discord-username">thuysmao</b>
+                </div>
+                <span id="discord-status-text">Offline</span>
+              </div>
+              <a href="https://discord.com/users/985537688159522847" target="_blank" rel="noopener noreferrer"
+                class="bento-discord-open" data-tooltip="Mở hồ sơ Discord">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+
+            <div class="dc-profile-scroll">
+              <div class="dc-info-row">
+                <div class="dc-info-block">
+                  <span class="dc-info-label">Tiểu sử</span>
+                  <p class="dc-info-val" id="discord-bio-text">thúi não</p>
+                </div>
+                <div class="dc-info-block">
+                  <span class="dc-info-label">Gia Nhập Từ</span>
+                  <p class="dc-info-val" id="discord-joined-date">12 thg 6, 2022</p>
+                </div>
+              </div>
+
+              <div class="dc-info-block" id="discord-connections-section">
+                <span class="dc-info-label">Kết Nối</span>
+                <div class="dc-conn-list" id="discord-connections-list">
+                  <div class="dc-conn-item">
+                    <div class="dc-conn-head">
+                      <span class="dc-conn-platform light-badge"><i class="fa-brands fa-github"></i></span>
+                      <div class="dc-conn-title-col">
+                        <a href="https://github.com/ThuysMao" target="_blank" rel="noopener noreferrer"
+                          class="dc-conn-name">ThuysMao<svg class="dc-conn-arrow" viewBox="0 0 16 16" fill="none"
+                            aria-hidden="true">
+                            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.8M11.5 4.5V10.2" stroke="currentColor"
+                              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Active Game / Spotify Presence at Bottom -->
+          <div class="discord-activity">
+            <div id="discord-activity-info" class="hidden">
+              <div class="bento-act-top">
+                <span class="bento-act-kicker" data-activity-type-label>PLAYING A GAME</span>
+                <span class="bento-act-badge">ACTIVE</span>
+              </div>
+
+              <div class="bento-act-main">
+                <div class="bento-art-wrap">
+                  <div id="discord-album-art"></div>
+                  <div id="discord-small-art"></div>
+                </div>
+                <div class="discord-activity-content">
+                  <span id="discord-activity-name"></span>
+                  <span id="discord-activity-details"></span>
+                  <span id="discord-activity-state"></span>
+                  <span id="discord-activity-large-text" class="activity-extra"></span>
+                  <span id="discord-activity-small-text" class="activity-extra"></span>
+                  <span id="discord-activity-time" class="activity-time"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="discord-no-activity">
+              <div class="bento-idle-icon"><i class="fa-solid fa-mug-hot"></i></div>
+              <div class="bento-idle-text">
+                <strong>Currently Chilling</strong>
+                <span>Đang không mở game hay nhạc :D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 3: INTERACTIVE VINYL & AUDIO STUDIO (3 cols) -->
+      <section class="bento-card span-vinyl" aria-label="Đĩa nhạc nền">
+        <div class="bento-card-header" style="width: 100%;">
+          <span class="bento-kicker"><i class="fa-solid fa-compact-disc"></i> Vinyl Audio</span>
+          <span class="bento-vinyl-pill">
+            <span class="bento-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            CLICK DISC
+          </span>
+        </div>
+
+        <div class="bento-vinyl-wrap">
+          <div class="vinyl-disc" id="footer-vinyl">
+            <div class="vinyl-center" id="footer-vinyl-center"></div>
+          </div>
+          <div class="bento-music-meta">
+            <div class="music-title" id="footer-music-title">Not Playing</div>
+            <div class="music-artist" id="footer-music-artist">No audio active</div>
+          </div>
+        </div>
+
+        <div class="bento-audio-controls">
+          <div class="bento-seek-row">
+            <span id="music-cur-time">0:00</span>
+            <input type="range" id="music-seek-slider" class="music-seek-slider" min="0" max="100" value="0"
+              aria-label="Tua nhạc">
+            <span id="music-dur-time">0:00</span>
+          </div>
+
+          <div class="bento-btn-bar">
+            <button id="randomBtn" type="button" class="music-btn" data-tooltip="Đổi bài & nền"><i
+                class="fas fa-random"></i></button>
+            <button id="playPauseBtn" type="button" class="music-btn" data-tooltip="Phát / Tạm dừng"><i
+                class="fas fa-play"></i></button>
+            <button id="muteBtn" type="button" class="music-btn" data-tooltip="Tắt tiếng"><i
+                class="fas fa-volume-down"></i></button>
+            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="20"
+              aria-label="Âm lượng">
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 4: CS2 FACEIT & PREMIER TELEMETRY (4 cols) -->
+      <section class="bento-card span-cs2" aria-label="Thống kê CS2">
+        <div class="bento-card-header">
+          <span class="bento-kicker"><i class="fa-solid fa-trophy"></i> Counter-Strike 2</span>
+          <span class="bento-tier-tag">LVL 10 • 29K+</span>
+        </div>
+
+        <!-- Module 1: FACEIT -->
+        <div class="bento-faceit-card">
+          <div class="bento-subhead">
+            <img src="./assets/icon/faceiticon.png" alt="FACEIT" style="height: 14px;">
+            <span class="bento-faceit-lvl">
+              <img src="./assets/pfp/faceit.png" alt="Level 10">
+              <span>Skill Level 10</span>
+            </span>
+          </div>
+
+          <div class="bento-faceit-grid">
+            <div class="bento-stat-pill">
+              <span>ELO</span>
+              <strong style="color: #ff6933;">2,583</strong>
+            </div>
+            <div class="bento-stat-pill">
+              <span>K/D RATIO</span>
+              <strong>1.17</strong>
+            </div>
+            <div class="bento-stat-pill">
+              <span>HEADSHOT</span>
+              <strong>57%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2: CS2 PREMIER -->
+        <div class="bento-premier-card">
+          <div class="bento-subhead">
+            <img src="./assets/icon/premier.svg" alt="CS2 Premier" style="height: 15px;">
+            <span class="bento-sub-label">SEASON PEAKS</span>
+          </div>
+
+          <div class="bento-premier-list">
+            <div class="bento-premier-row current-season">
+              <div class="bento-season-meta">
+                <strong>Season 5</strong>
+                <span class="yr">2026 • Current</span>
+              </div>
+              <span class="bento-wins-tag">23 Wins</span>
+              <div class="cs2rating ancient"><span>29<small>,037</small></span></div>
+            </div>
+
+            <div class="bento-premier-row">
+              <div class="bento-season-meta">
+                <strong>Season 4</strong>
+                <span class="yr">2026</span>
+              </div>
+              <span class="bento-wins-tag">59 Wins</span>
+              <div class="cs2rating ancient"><span>27<small>,209</small></span></div>
+            </div>
+
+            <div class="bento-premier-row">
+              <div class="bento-season-meta">
+                <strong>Season 3</strong>
+                <span class="yr">2025</span>
+              </div>
+              <span class="bento-wins-tag">118 Wins</span>
+              <div class="cs2rating ancient"><span>25<small>,007</small></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3: CS2 WINGMAN -->
+        <div class="bento-wingman-card" data-tooltip="Wingman (2v2): Supreme Master First Class">
+          <div class="bento-season-meta">
+            <strong>Wingman</strong>
+            <span class="yr">2v2 Mode</span>
+          </div>
+          <img src="./assets/icon/wingman-smfc.svg" alt="Wingman SMFC" class="bento-wingman-emblem">
+        </div>
+      </section>
+
+      <!-- TILE 5: VALORANT PEAK RANKS (3 cols) -->
+      <section class="bento-card span-val" aria-label="Thống kê Valorant">
+        <div class="bento-card-header">
+          <span class="bento-kicker"><i class="fa-solid fa-bolt"></i> Valorant Peaks</span>
+          <img src="./assets/icon/valorant.svg" alt="Valorant" style="height: 12px;">
+        </div>
+
+        <div class="bento-val-list">
+          <div class="bento-val-row peak-highlight">
+            <span><strong>Episode 7</strong> <span class="yr">2023</span></span>
+            <span class="bento-val-rank">
+              <img src="./assets/pfp/immo3.png" alt="Immortal 3">
+              <span class="val-immo-accent">Immortal 3</span>
+            </span>
+          </div>
+          <div class="bento-val-row">
+            <span><strong>Episode 2</strong> <span class="yr">2021</span></span>
+            <span class="bento-val-rank">
+              <img src="./assets/pfp/immo2.png" alt="Immortal 2">
+              <span>Immortal 2</span>
+            </span>
+          </div>
+          <div class="bento-val-row">
+            <span><strong>Episode 4</strong> <span class="yr">2022</span></span>
+            <span class="bento-val-rank">
+              <img src="./assets/pfp/immo1.png" alt="Immortal 1">
+              <span>Immortal 1</span>
+            </span>
+          </div>
+          <div class="bento-val-row">
+            <span><strong>Episode 6</strong> <span class="yr">2023</span></span>
+            <span class="bento-val-rank">
+              <img src="./assets/pfp/ascent3.png" alt="Ascendant 3">
+              <span>Ascendant 3</span>
+            </span>
+          </div>
+          <div class="bento-val-row">
+            <span><strong>Episode 8</strong> <span class="yr">2024</span></span>
+            <span class="bento-val-rank">
+              <img src="./assets/pfp/ascent2.png" alt="Ascendant 2">
+              <span>Ascendant 2</span>
+            </span>
+          </div>
+          <div class="bento-val-row val-retired-row">
+            <span><strong>Now</strong></span>
+            <span class="val-retired-badge">RETIRED</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 6: CS2 CONFIG & GAMING GEAR (5 cols) -->
+      <section class="bento-card span-config" aria-label="CS2 Config và Gaming Gear">
+        <div class="bento-card-header">
+          <span class="bento-kicker"><i class="fa-solid fa-sliders"></i> CS2 Config &amp; Gaming Battlestation</span>
+        </div>
+        <div data-render-cs2-config="compact"></div>
+      </section>
+    </main>
+
+    <footer class="bento-footer">
+      <div>&copy; 2026 THUYSMAO • Bento Dashboard Edition. All rights reserved.</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="https://www.dmca.com/Protection/Status.aspx?ID=7135a7d1-3571-47a8-a1e6-043b187408b0" target="_blank"
+          rel="noopener noreferrer">
+          <img src="https://images.dmca.com/Badges/dmca-badge-w150-5x1-06.png?ID=7135a7d1-3571-47a8-a1e6-043b187408b0"
+            alt="DMCA" style="height: 19px; vertical-align: middle;">
+        </a>
+        <a href="https://github.com/ThuysMao" target="_blank" rel="noopener noreferrer">@ThuysMao</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./assets/js/site-enhancements.js?v=9"></script>
+  <script src="./assets/js/lanyard.js?v=3"></script>
+  <script src="./assets/js/discord.js?v=7"></script>
+  <script src="./assets/js/title.js"></script>
+  <script src="./assets/js/username-animation.js"></script>
+  <script src="./assets/js/music-control.js?v=4"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="./assets/js/script.js?v=7" defer></script>
+</body>
+
+</html>
