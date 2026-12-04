@@ -1,0 +1,737 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SHARED UI ENHANCEMENTS (Discord Tooltips, Toast, CS2 Config, Switcher)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 1. Discord-Style Floating Tooltip */
+#tm-discord-tooltip {
+  position: fixed;
+  z-index: 99999;
+  background: #111214;
+  color: #f2f3f5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  transition: opacity 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#tm-discord-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#tm-discord-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #111214;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#tm-discord-tooltip.flip-bottom::after {
+  bottom: auto;
+  top: -5px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 2. Copy Toast Notification */
+#tm-copy-toast {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px) scale(0.96);
+  z-index: 99998;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(16, 20, 26, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(16, 185, 129, 0.2);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#tm-copy-toast i {
+  color: #34d399;
+  font-size: 14px;
+}
+
+#tm-copy-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* 3. Floating Version Switcher Bar */
+#tm-version-switcher {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10020;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 15, 20, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+}
+
+#tm-version-switcher a.tm-vs-item {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  text-transform: none !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  padding: 6px 12px;
+  margin: 0 !important;
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+#tm-version-switcher a.tm-vs-item:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#tm-version-switcher a.tm-vs-item.active {
+  color: #090d12 !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #bae6fd 100%);
+  box-shadow: 0 2px 10px rgba(186, 230, 253, 0.35);
+}
+
+/* Shared Clan Click Ripple (prevents flex expansion across all 3 layouts) */
+#discord-clan-container {
+  position: relative;
+  overflow: hidden;
+}
+
+#discord-clan-container .clan-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(88, 101, 242, 0.45);
+  transform: scale(0);
+  animation: clan-ripple-anim 0.5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes clan-ripple-anim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 4. Live Spotify Progress Bar inside Discord Widget */
+.spotify-progress-wrap {
+  width: 100%;
+  margin-top: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.spotify-progress-wrap.active {
+  display: flex;
+}
+
+.spotify-bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.spotify-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1db954, #34d399);
+  border-radius: 999px;
+  transition: width 0.5s linear;
+}
+
+.spotify-bar-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-family: 'Inter', monospace;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 5. Interactive Vinyl Play/Pause Overlay Hint */
+.vinyl-disc::before {
+  transition: border-color 0.25s ease;
+}
+
+.vinyl-play-indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  color: #ffffff !important;
+  font-size: 24px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.vinyl-play-indicator i {
+  color: #ffffff !important;
+  font-size: 22px !important;
+  width: auto !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+}
+
+.vinyl-disc:hover .vinyl-play-indicator {
+  opacity: 1;
+}
+
+/* 6. CS2 Config & Gaming Gear Shared Component */
+[data-render-cs2-config] {
+  width: 100%;
+  min-width: 0;
+}
+
+.tm-cfg-grid {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: 'Inter', sans-serif;
+  text-align: left;
+}
+
+.tm-cfg-stats-row {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tm-cfg-pill {
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.tm-cfg-k {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.48);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tm-cfg-v {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.tm-cfg-v small {
+  font-weight: 500;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.tm-cfg-v.tm-accent {
+  color: #34d399;
+}
+
+.tm-copy-group {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tm-copy-row {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 8px 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tm-copy-row:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.tm-copy-icon,
+.tm-crosshair-preview {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  position: relative;
+}
+
+/* Visual CS2 Green Crosshair */
+.tm-crosshair-preview {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.tm-crosshair-preview .ch-line {
+  position: absolute;
+  background: #00ff88;
+  box-shadow: 0 0 4px rgba(0, 255, 136, 0.8);
+}
+
+.tm-crosshair-preview .ch-top {
+  width: 2px;
+  height: 6px;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tm-crosshair-preview .ch-bottom {
+  width: 2px;
+  height: 6px;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tm-crosshair-preview .ch-left {
+  height: 2px;
+  width: 6px;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tm-crosshair-preview .ch-right {
+  height: 2px;
+  width: 6px;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.tm-copy-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.tm-copy-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tm-copy-code {
+  font-family: 'Consolas', 'Roboto Mono', monospace;
+  font-size: 11.5px;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tm-copy-btn {
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.tm-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.tm-copy-btn.copied {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+
+.tm-gear-list {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tm-gear-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tm-gear-item i {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #bae6fd;
+  flex-shrink: 0;
+}
+
+.tm-gear-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tm-gear-cat {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.tm-gear-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .tm-cfg-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tm-gear-list {
+    grid-template-columns: 1fr;
+  }
+
+  #tm-version-switcher {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 95vw;
+    white-space: nowrap;
+  }
+
+  .tm-vs-label {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   7. DISCORD PROFILE EFFECT OVERLAY, DYNAMIC WALLPAPER & LIGHT MODE
+   ═══════════════════════════════════════════════════════════════════════ */
+.discord-profile-effect {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.discord-profile-effect .dc-pe-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+#bg-wallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -3;
+  pointer-events: none;
+  filter: brightness(0.85) contrast(1.06);
+  transition: opacity 0.38s ease, filter 0.38s ease;
+}
+
+body.light-mode #bg-wallpaper {
+  filter: brightness(1.04) contrast(0.96) saturate(1.05) !important;
+}
+
+/* Invert white FACEIT wordmark to crisp charcoal on Light Mode cards */
+body.light-mode img[src*="faceiticon.png"] {
+  filter: brightness(0.12);
+}
+
+/* Keep CS2 Ancient Rating badge 100% identical in color & chevrons across both Dark and Light themes */
+.cs2rating {
+  background: none !important;
+  color: #f05252 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95) !important;
+  isolation: isolate;
+}
+
+.cs2rating::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #141013;
+  clip-path: polygon(8.5% 1.6%, 98.6% 1.6%, 92.4% 98.4%, 2.3% 98.4%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+.cs2rating::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../pfp/rating.png') no-repeat center / 100% 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Light Mode Floating Switcher */
+body.light-mode #tm-version-switcher {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+
+body.light-mode .tm-vs-label {
+  color: #64748b;
+}
+
+body.light-mode #tm-version-switcher a.tm-vs-item {
+  color: #475569 !important;
+}
+
+body.light-mode #tm-version-switcher a.tm-vs-item:hover {
+  color: #0f172a !important;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+body.light-mode #tm-version-switcher a.tm-vs-item.active {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+}
+
+body.light-mode .tm-vs-divider {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .tm-vs-theme {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+}
+
+body.light-mode .tm-vs-theme i {
+  color: #4f46e5;
+}
+
+body.light-mode .tm-vs-theme:hover {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .tm-vs-replay {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+body.light-mode .tm-vs-replay:hover {
+  background: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+/* Light Mode Toast */
+body.light-mode #tm-copy-toast {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #0f172a;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+body.light-mode #tm-copy-toast i {
+  color: #059669;
+}
+
+/* Light Mode Spotify Progress Bar */
+body.light-mode .spotify-bar-track {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+body.light-mode .spotify-bar-times {
+  color: #475569;
+}
+
+/* Light Mode CS2 Config & Gaming Gear Shared Component */
+body.light-mode .tm-cfg-pill {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+body.light-mode .tm-cfg-k {
+  color: #64748b;
+}
+
+body.light-mode .tm-cfg-v {
+  color: #0f172a;
+}
+
+body.light-mode .tm-cfg-v small {
+  color: #64748b;
+}
+
+body.light-mode .tm-cfg-v.tm-accent {
+  color: #059669;
+}
+
+body.light-mode .tm-copy-row {
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+body.light-mode .tm-copy-row:hover {
+  background: rgba(15, 23, 42, 0.065);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+body.light-mode .tm-copy-icon {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+body.light-mode .tm-crosshair-preview {
+  background: #0f172a;
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+body.light-mode .tm-copy-label {
+  color: #64748b;
+}
+
+body.light-mode .tm-copy-code {
+  color: #0f172a;
+}
+
+body.light-mode .tm-copy-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+body.light-mode .tm-copy-btn:hover {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+body.light-mode .tm-copy-btn.copied {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(5, 150, 105, 0.45);
+  color: #047857;
+}
+
+body.light-mode .tm-gear-item {
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode .tm-gear-item i {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+}
+
+body.light-mode .tm-gear-cat {
+  color: #64748b;
+}
+
+body.light-mode .tm-gear-name {
+  color: #0f172a;
+}
