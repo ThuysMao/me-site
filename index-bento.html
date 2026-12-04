@@ -33,8 +33,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./assets/css/bento.css?v=24">
-  <link rel="stylesheet" href="./assets/css/enhancements.css?v=10">
+  <link rel="stylesheet" href="./assets/css/bento.css?v=25">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=11">
 
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
 </head>
@@ -124,10 +124,14 @@
           <i class="fa-solid fa-moon"></i>
           <span data-theme-label>Tối</span>
         </button>
-        <a href="./assets/music/checkthisout.mp4" download class="bento-chip-link">
+
+        <a href="./assets/music/checkthisout.mp4" download id="highlight-clip-trigger"
+          class="bento-chip-link bento-highlight-trigger">
           <img src="./assets/pfp/smile.png" alt="Smile" height="16">
           <span>Ấn vào đây đi có cái hay lắm</span>
+          <span class="bento-inline-play-pill" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
         </a>
+
         <a href="https://github.com/ThuysMao/me-site" target="_blank" rel="noopener noreferrer" class="bento-chip-link">
           <i class="fa-brands fa-github"></i>
           <span>Source Code</span>
@@ -136,7 +140,7 @@
     </header>
 
     <!-- 12-Column Bento Grid -->
-    <main class="bento-grid">
+    <main class="bento-grid" id="bento-grid">
       <!-- TILE 1: IDENTITY & SOCIAL LINKS (5 cols) -->
       <section id="blurred-box" data-lock-theme class="bento-card span-profile" aria-label="Hồ sơ cá nhân">
         <div id="discord-profile-effect" class="discord-profile-effect" aria-hidden="true"></div>
@@ -210,9 +214,15 @@
         </div>
 
         <div class="discord-widget">
-          <!-- Unified Discord Profile Card: Avatar/Name + Scrollable Bio / Joined / Connections -->
+          <!-- Unified Discord Profile Card: Animated Nameplate + Connections / Game Shelf Switcher -->
           <div class="discord-profile-details" id="discord-profile-details">
-            <div class="discord-content">
+            <div class="discord-content" id="discord-nameplate-host">
+              <div class="dc-nameplate-layer" id="dc-nameplate-layer" aria-hidden="true">
+                <video id="dc-nameplate-video" autoplay loop muted playsinline
+                  poster="https://cdn.discordapp.com/assets/collectibles/nameplates/love_xp/hunny_bunnies/static.png"
+                  src="https://cdn.discordapp.com/assets/collectibles/nameplates/love_xp/hunny_bunnies/asset.webm"></video>
+              </div>
+
               <div class="discord-icon">
                 <img id="discord-avatar" src="./assets/pfp/maomao.jpg" alt="Discord Avatar">
                 <span id="discord-status-dot" class="status-offline"></span>
@@ -229,7 +239,7 @@
               </a>
             </div>
 
-            <div class="dc-profile-scroll">
+            <div class="dc-profile-scroll" id="dc-profile-scroll">
               <div class="dc-info-row">
                 <div class="dc-info-block">
                   <span class="dc-info-label">Tiểu sử</span>
@@ -241,8 +251,22 @@
                 </div>
               </div>
 
+              <!-- Segmented Switcher: Kết Nối <-> Tủ Game Discord -->
+              <div class="dc-segmented-tabs" id="dc-segmented-tabs" role="tablist" aria-label="Thông tin Discord mở rộng">
+                <button type="button" role="tab" aria-selected="true" class="dc-seg-btn active" data-dc-tab="connections">
+                  <i class="fa-solid fa-link"></i>
+                  <span>Kết Nối</span>
+                  <small id="dc-conn-count">4</small>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="dc-seg-btn" data-dc-tab="games">
+                  <i class="fa-solid fa-gamepad"></i>
+                  <span>Tủ Game Discord</span>
+                  <small id="dc-games-count">4</small>
+                </button>
+              </div>
+
+              <!-- Tab Panel 1: Connected Accounts -->
               <div class="dc-info-block" id="discord-connections-section">
-                <span class="dc-info-label">Kết Nối</span>
                 <div class="dc-conn-list" id="discord-connections-list">
                   <div class="dc-conn-item">
                     <div class="dc-conn-head">
@@ -258,6 +282,11 @@
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <!-- Tab Panel 2: Discord Game Widgets Shelf -->
+              <div class="dc-info-block dc-tab-hidden" id="discord-games-section">
+                <div class="dc-games-shelf" id="discord-games-shelf"></div>
               </div>
             </div>
           </div>
@@ -308,9 +337,42 @@
         </div>
 
         <div class="bento-vinyl-wrap">
-          <div class="vinyl-disc" id="footer-vinyl">
-            <div class="vinyl-center" id="footer-vinyl-center"></div>
+          <div class="vinyl-platter-stage" id="vinyl-platter-stage">
+            <canvas id="vinyl-visualizer" class="vinyl-visualizer-canvas" aria-hidden="true"></canvas>
+
+            <div class="vinyl-disc" id="footer-vinyl">
+              <div class="vinyl-center" id="footer-vinyl-center"></div>
+            </div>
+
+            <div class="vinyl-tonearm" id="vinyl-tonearm" data-tooltip="Cần kim đĩa than — Click để hạ / nhấc kim">
+              <svg viewBox="0 0 88 148" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tonearmMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="48%" stop-color="#cbd5e1" />
+                    <stop offset="100%" stop-color="#64748b" />
+                  </linearGradient>
+                  <linearGradient id="tonearmTube" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#94a3b8" />
+                    <stop offset="50%" stop-color="#f8fafc" />
+                    <stop offset="100%" stop-color="#475569" />
+                  </linearGradient>
+                </defs>
+                <rect x="57" y="4" width="14" height="12" rx="3.5" fill="url(#tonearmMetal)" stroke="rgba(15,23,42,0.35)" stroke-width="1" />
+                <circle cx="64" cy="26" r="13.5" fill="rgba(15,23,42,0.22)" />
+                <circle cx="64" cy="26" r="11.5" fill="url(#tonearmMetal)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" />
+                <circle cx="64" cy="26" r="5" fill="#1e293b" />
+                <circle cx="64" cy="26" r="2" fill="#38bdf8" />
+                <path d="M64 34 L64 92 Q64 108 51 120 L38 132" stroke="url(#tonearmTube)" stroke-width="4.2" stroke-linecap="round" />
+                <g transform="translate(34, 133) rotate(42)">
+                  <path d="M-5 -7 L6 -7 L8 8 L-5 8 Z" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1" />
+                  <path d="M6 -2 Q13 -3 14 3" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                  <circle cx="0.5" cy="5.5" r="2" fill="#38bdf8" />
+                </g>
+              </svg>
+            </div>
           </div>
+
           <div class="bento-music-meta">
             <div class="music-title" id="footer-music-title">Not Playing</div>
             <div class="music-artist" id="footer-music-artist">No audio active</div>
@@ -345,10 +407,37 @@
           <span class="bento-tier-tag">LVL 10 • 29K+</span>
         </div>
 
-        <!-- Module 1: FACEIT -->
+        <!-- Module 1: FACEIT + Ambient ELO Trajectory Sparkline -->
         <div class="bento-faceit-card">
+          <div class="faceit-sparkline-layer" aria-hidden="true">
+            <svg viewBox="0 0 320 82" preserveAspectRatio="none" class="faceit-sparkline-svg">
+              <defs>
+                <linearGradient id="eloAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff6933" stop-opacity="0.34" />
+                  <stop offset="85%" stop-color="#ff6933" stop-opacity="0.03" />
+                  <stop offset="100%" stop-color="#ff6933" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="eloStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fb923c" stop-opacity="0.35" />
+                  <stop offset="55%" stop-color="#ff6933" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#ff5500" stop-opacity="1" />
+                </linearGradient>
+              </defs>
+              <path d="M0,70 C36,68 58,56 92,59 C126,62 148,43 184,45 C218,47 244,26 278,22 C296,20 308,14 320,11 L320,82 L0,82 Z"
+                fill="url(#eloAreaGrad)" />
+              <path d="M0,70 C36,68 58,56 92,59 C126,62 148,43 184,45 C218,47 244,26 278,22 C296,20 308,14 320,11"
+                fill="none" stroke="url(#eloStrokeGrad)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="315" cy="12" r="3.2" fill="#ff5500" class="faceit-spark-dot" />
+            </svg>
+          </div>
+
           <div class="bento-subhead">
-            <img src="./assets/icon/faceiticon.png" alt="FACEIT" style="height: 14px;">
+            <div class="faceit-brand-group">
+              <img src="./assets/icon/faceiticon.png" alt="FACEIT" style="height: 14px;">
+              <span class="faceit-elo-delta" data-tooltip="Biểu đồ phong độ ELO gần đây: 2,435 → 2,583 (+148 ELO)">
+                <i class="fa-solid fa-arrow-trend-up"></i> +148
+              </span>
+            </div>
             <span class="bento-faceit-lvl">
               <img src="./assets/pfp/faceit.png" alt="Level 10">
               <span>Skill Level 10</span>
@@ -472,6 +561,9 @@
       <section class="bento-card span-config" aria-label="CS2 Config và Gaming Gear">
         <div class="bento-card-header">
           <span class="bento-kicker"><i class="fa-solid fa-sliders"></i> CS2 Config &amp; Gaming Battlestation</span>
+          <span class="bento-ch-hint-pill" id="bento-ch-hint-pill">
+            <i class="fa-solid fa-crosshairs"></i> Di chuột xem tâm CS2
+          </span>
         </div>
         <div data-render-cs2-config="compact"></div>
       </section>
@@ -490,15 +582,112 @@
     </footer>
   </div>
 
+  <!-- FLOATING GLASS CS2 CROSSHAIR LIVE MAP PREVIEW POPOVER -->
+  <div id="cs2-crosshair-popover" class="cs2-ch-popover" role="dialog" aria-label="Xem trước tâm ngắm CS2 của ThuysMao">
+    <div class="cs2-ch-pop-head">
+      <div class="cs2-ch-pop-title">
+        <i class="fa-solid fa-crosshairs"></i>
+        <span>Tâm CS2 • ThuysMao</span>
+      </div>
+      <div class="cs2-ch-head-right">
+        <span class="cs2-ch-res-tag">1440×900 • 16:10</span>
+        <button type="button" class="cs2-ch-close-btn" id="cs2-ch-close-btn" aria-label="Đóng khung xem tâm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="cs2-ch-stage-wrap" id="cs2-ch-stage-wrap">
+      <img id="cs2-ch-map-img" src="./assets/maps/mirage.webp" alt="CS2 Map Preview" draggable="false">
+
+      <div class="cs2-ch-reticle" id="cs2-ch-reticle" aria-hidden="true">
+        <svg class="cs2-reticle-svg" viewBox="-7 -7 15 15" shape-rendering="crispEdges">
+          <rect x="0" y="-3" width="1" height="2" fill="#00ECFF" />
+          <rect x="0" y="2" width="1" height="2" fill="#00ECFF" />
+          <rect x="-3" y="0" width="2" height="1" fill="#00ECFF" />
+          <rect x="2" y="0" width="2" height="1" fill="#00ECFF" />
+        </svg>
+      </div>
+
+      <div class="cs2-ch-map-badge" id="cs2-ch-map-badge">DE_MIRAGE • A RAMP</div>
+
+      <button type="button" class="cs2-zoom-btn" id="cs2-zoom-btn" title="Phóng to tâm & mục tiêu 2.4x">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+        <span id="cs2-zoom-label">Zoom 2.4×</span>
+      </button>
+    </div>
+
+    <div class="cs2-ch-spec-strip">
+      <span class="cs2-spec-chip cs2-spec-color">
+        <i class="cs2-cyan-dot"></i> #00ECFF
+      </span>
+      <span class="cs2-spec-chip">Style <b>4</b></span>
+      <span class="cs2-spec-chip">Size <b>2</b></span>
+      <span class="cs2-spec-chip">Gap <b>1</b></span>
+      <span class="cs2-spec-chip">Thick <b>1</b></span>
+      <span class="cs2-spec-chip">Outline <b>0</b></span>
+    </div>
+
+    <div class="cs2-ch-controls">
+      <div class="cs2-ch-maps" role="group" aria-label="Chọn bản đồ CS2">
+        <button type="button" class="cs2-map-btn active" data-cs2-map="mirage">Mirage</button>
+        <button type="button" class="cs2-map-btn" data-cs2-map="dust2">Dust II</button>
+        <button type="button" class="cs2-map-btn" data-cs2-map="inferno">Inferno</button>
+        <button type="button" class="cs2-map-btn" data-cs2-map="ancient">Ancient</button>
+      </div>
+
+      <div class="cs2-ch-copy-bar">
+        <button type="button" class="cs2-pop-copy-btn primary" id="cs2-pop-copy-cmds">
+          <i class="fa-solid fa-terminal"></i> Copy lệnh Console
+        </button>
+        <button type="button" class="cs2-pop-copy-btn" id="cs2-pop-copy-code" title="Mã chia sẻ CS2 mới (cs2-v1)">
+          <i class="fa-regular fa-copy"></i> Copy Share Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INLINE FROSTED GLASS HIGHLIGHT VIDEO MODAL -->
+  <div id="highlight-video-modal" class="tm-video-modal" role="dialog" aria-modal="true" aria-label="Highlight Clip">
+    <div class="tm-video-backdrop" data-close-video-modal></div>
+    <div class="tm-video-dialog">
+      <div class="tm-video-header">
+        <div class="tm-video-title">
+          <img src="./assets/pfp/smile.png" alt="" height="18">
+          <strong>Highlight Clip • ThuysMao</strong>
+          <span class="tm-video-note">Nhạc nền tự tạm dừng khi xem</span>
+        </div>
+        <div class="tm-video-actions">
+          <button type="button" class="tm-vid-btn" id="tm-video-pip-btn" data-tooltip="Thu nhỏ góc màn hình (Picture-in-Picture)">
+            <i class="fa-regular fa-clone"></i>
+            <span>PiP</span>
+          </button>
+          <a href="./assets/music/checkthisout.mp4" download class="tm-vid-btn" data-tooltip="Tải file gốc về máy">
+            <i class="fa-solid fa-download"></i>
+            <span>Tải về</span>
+          </a>
+          <button type="button" class="tm-vid-btn tm-vid-close" data-close-video-modal aria-label="Đóng video">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="tm-video-frame">
+        <video id="highlight-modal-video" src="./assets/music/checkthisout.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="./assets/js/site-enhancements.js?v=9"></script>
+  <script src="./assets/js/site-enhancements.js?v=10"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
-  <script src="./assets/js/discord.js?v=7"></script>
+  <script src="./assets/js/discord.js?v=8"></script>
   <script src="./assets/js/title.js"></script>
   <script src="./assets/js/username-animation.js"></script>
   <script src="./assets/js/music-control.js?v=4"></script>
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="./assets/js/script.js?v=7" defer></script>
+  <script src="./assets/js/bento-upgrades.js?v=1" defer></script>
 </body>
 
 </html>
