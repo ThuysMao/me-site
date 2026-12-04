@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi" class="light-mode">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1f5f9">
+  <script>
+    if (localStorage.getItem('tm-theme-esports') === 'dark') {
+      document.documentElement.classList.remove('light-mode');
+    }
+  </script>
+  <title>THUYSMAO — Esports Telemetry HUD</title>
+  <meta name="description"
+    content="ThuysMao Pro Esports Telemetry — CS2 Faceit Level 10 (2583 ELO), Premier 29,037, Valorant Immortal 3, Crosshair & Pro Gear.">
+  <meta name="robots" content="index, follow">
+
+  <!-- DevTools Protection (chỉ bật trên domain thật) -->
+  <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
+  <script>
+    if (window.DisableDevtool && !['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+      window.DisableDevtool();
+    }
+  </script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./assets/css/esports.css?v=18">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=10">
+
+  <link rel="icon" type="image/png" href="./assets/favico/icon.png">
+</head>
+
+<body class="light-mode">
+  <!-- 🎯 ESPORTS TACTICAL MATCH-READY & CROSSHAIR HUD INTRO -->
+  <div id="esports-intro" role="dialog" aria-label="Màn hình chờ Esports HUD">
+    <!-- Split Blast-Door Shutters -->
+    <div class="esp-shutter top">
+      <div class="esp-shutter-hazard"></div>
+    </div>
+    <div class="esp-shutter bottom">
+      <div class="esp-shutter-hazard"></div>
+    </div>
+    <div class="esp-seam-line"></div>
+
+    <button id="skip-button" type="button">SKIP // ESC</button>
+
+    <!-- Tactical Center Stage -->
+    <div class="esp-intro-stage" id="esp-intro-stage">
+      <!-- Animated CS2 Crosshair & Radar Ring -->
+      <div class="esp-reticle-wrap" id="esp-reticle" aria-hidden="true">
+        <div class="esp-radar-ring"></div>
+        <span class="esp-ch-arm top"></span>
+        <span class="esp-ch-arm right"></span>
+        <span class="esp-ch-arm bottom"></span>
+        <span class="esp-ch-arm left"></span>
+        <span class="esp-ch-dot"></span>
+      </div>
+
+      <!-- Pro Player Telemetry Card -->
+      <div class="esp-intro-hud" id="esp-intro-hud">
+        <div class="esp-intro-topline">
+          <span class="esp-srv-pill">
+            <span class="esp-srv-dot"></span>
+            SERVER READY // VN-SGP • 240HZ
+          </span>
+          <span class="esp-srv-tick">SUB-TICK // 128T</span>
+        </div>
+
+        <div class="esp-intro-identity">
+          <div class="esp-intro-kicker">OPERATOR TELEMETRY // NTMG CLAN</div>
+          <h1 class="esp-intro-callsign">THUYSMAO</h1>
+          <div class="esp-intro-role">AWPER / RIFLER &bull; VIET NAM</div>
+        </div>
+
+        <div class="esp-intro-metrics">
+          <div class="esp-intro-cell">
+            <span>FACEIT ELO</span>
+            <strong class="c-orange">LVL 10 &bull; 2,583</strong>
+          </div>
+          <div class="esp-intro-cell">
+            <span>CS2 PREMIER</span>
+            <strong class="c-crimson">29,037 PEAK</strong>
+          </div>
+          <div class="esp-intro-cell">
+            <span>CONFIG &amp; GEAR</span>
+            <strong class="c-neon">984 eDPI &bull; READY</strong>
+          </div>
+        </div>
+
+        <div class="esp-boot-box">
+          <div class="esp-boot-meta">
+            <span id="esp-boot-status">SYNCING AUTOEXEC.CFG &amp; LIVE TELEMETRY...</span>
+            <strong id="esp-boot-pct">0%</strong>
+          </div>
+          <div class="esp-boot-track">
+            <div class="esp-boot-fill" id="esp-boot-bar"></div>
+          </div>
+        </div>
+
+        <div class="esp-enter-cta" id="esp-enter-cta">
+          <i class="fa-solid fa-crosshairs"></i>
+          <span>NHẤN <strong>SPACE</strong> HOẶC <strong>CLICK</strong> — VÀO TRẬN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background & Tactical Grid -->
+  <div class="esports-laser-line"></div>
+  <div class="esports-hud-backdrop"></div>
+  <audio id="myAudio" preload="metadata"></audio>
+
+  <div class="esports-shell" data-reveal-after-intro>
+    <!-- Top Tactical Telemetry Ribbon -->
+    <header class="esports-hud-bar">
+      <div class="hud-bar-group">
+        <span class="hud-tag">PLAYER // <strong>THUYSMAO</strong></span>
+        <span class="hud-tag">STATUS:
+          <span class="hud-status-badge" data-live-discord-status="offline">OFFLINE</span>
+        </span>
+        <span class="hud-tag">REGION: <strong>VN • UTC+7 (<span id="time-hcm">--:--:--</span>)</strong></span>
+      </div>
+
+      <div class="hud-bar-group">
+        <button type="button" class="hud-action-link" data-toggle-color-mode>
+          <i class="fa-solid fa-moon"></i> <span data-theme-label>Tối</span>
+        </button>
+        <a href="./assets/music/checkthisout.mp4" download class="hud-action-link">
+          <i class="fa-solid fa-film"></i> Highlight Clip
+        </a>
+        <a href="https://github.com/ThuysMao/me-site" target="_blank" rel="noopener noreferrer" class="hud-action-link">
+          <i class="fa-brands fa-github"></i> Source
+        </a>
+      </div>
+    </header>
+
+    <!-- 3-Column Pro Player Showcase -->
+    <main class="esports-arena-grid">
+      <!-- COLUMN 1: OPERATOR IDENTITY, DISCORD COMMS & STEAM ROSTER -->
+      <div class="esp-col">
+        <section id="blurred-box" data-lock-theme class="esp-panel esp-player-card" aria-label="Hồ sơ tuyển thủ">
+          <div id="profile-banner" class="esp-banner">
+            <span class="esp-verified-tag">FACEIT LVL 10</span>
+          </div>
+
+          <div class="esp-player-body">
+            <div class="esp-avatar-strip">
+              <div class="profile-picture-container">
+                <img id="profile-picture" src="./assets/pfp/maomao.jpg" alt="ThuysMao">
+                <img id="avatar-frame" src="" alt="Discord Frame">
+                <div id="discord-sync-indicator" class="sync-indicator"><i class="fab fa-discord"></i></div>
+
+                <div id="custom-status-bubble" class="custom-status-hidden">
+                  <img id="custom-status-emoji" src="" alt="emoji" class="custom-status-hidden">
+                  <span id="custom-status-text"></span>
+                </div>
+              </div>
+
+              <div class="badges-container">
+                <img src="./assets/badge/nitro.png" alt="Discord Nitro">
+                <img src="./assets/badge/f9f14cb0-9829-4556-a144-94b0aa0d508a.webp" alt="Orb Profile Badge">
+                <img src="./assets/badge/1837-evolving-badge-nitro-24-months.png" alt="24 Month Nitro Boost">
+                <img src="./assets/badge/completed-a-quest.png" alt="Quest Completed">
+                <img src="./assets/badge/discord.png" alt="Early Supporter">
+                <img src="./assets/badge/Discord_Partner_Server_Owner_Badge.png" alt="Partnered Server Owner">
+                <img src="./assets/badge/active-developer.png" alt="Active Developer">
+              </div>
+            </div>
+
+            <div class="esp-handle-box">
+              <span class="esp-role-tag">AWPER / RIFLER • VIET NAM</span>
+              <p id="username-container">
+                <span id="username">ThuysMão</span><span id="typing-cursor">|</span>
+              </p>
+            </div>
+
+            <!-- Live Discord Presence -->
+            <div class="discord-widget">
+              <!-- Unified Discord Profile Card: Pinned Avatar/Name + Scrollable Bio / Joined / Connections -->
+              <div class="discord-profile-details" id="discord-profile-details">
+                <div class="discord-content">
+                  <div class="discord-icon">
+                    <img id="discord-avatar" src="./assets/pfp/maomao.jpg" alt="Discord Avatar">
+                    <span id="discord-status-dot" class="status-offline"></span>
+                  </div>
+                  <div class="discord-meta">
+                    <div class="discord-name-wrapper">
+                      <b id="discord-username">thuysmao</b>
+                    </div>
+                    <span id="discord-status-text">Offline</span>
+                  </div>
+                </div>
+
+                <div class="dc-profile-scroll">
+                  <div class="dc-info-row">
+                    <div class="dc-info-block">
+                      <span class="dc-info-label">Tiểu sử</span>
+                      <p class="dc-info-val" id="discord-bio-text">thúi não</p>
+                    </div>
+                    <div class="dc-info-block">
+                      <span class="dc-info-label">Gia Nhập Từ</span>
+                      <p class="dc-info-val" id="discord-joined-date">12 thg 6, 2022</p>
+                    </div>
+                  </div>
+
+                  <div class="dc-info-block" id="discord-connections-section">
+                    <span class="dc-info-label">Kết Nối</span>
+                    <div class="dc-conn-list" id="discord-connections-list">
+                      <div class="dc-conn-item">
+                        <div class="dc-conn-head">
+                          <span class="dc-conn-platform light-badge"><i class="fa-brands fa-github"></i></span>
+                          <div class="dc-conn-title-col">
+                            <a href="https://github.com/ThuysMao" target="_blank" rel="noopener noreferrer"
+                              class="dc-conn-name">ThuysMao<svg class="dc-conn-arrow" viewBox="0 0 16 16" fill="none"
+                                aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.8M11.5 4.5V10.2" stroke="currentColor"
+                                  stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compact Active Game / Spotify Presence at Bottom -->
+              <div class="discord-activity">
+                <div id="discord-activity-info" class="hidden">
+                  <div class="esp-act-top">
+                    <span class="esp-act-kicker" data-activity-type-label>PLAYING A GAME</span>
+                    <span class="esp-act-badge">ACTIVE</span>
+                  </div>
+                  <div class="esp-act-main">
+                    <div class="esp-art-wrap">
+                      <div id="discord-album-art"></div>
+                      <div id="discord-small-art"></div>
+                    </div>
+                    <div class="discord-activity-content">
+                      <span id="discord-activity-name"></span>
+                      <span id="discord-activity-details"></span>
+                      <span id="discord-activity-state"></span>
+                      <span id="discord-activity-large-text" class="activity-extra"></span>
+                      <span id="discord-activity-small-text" class="activity-extra"></span>
+                      <span id="discord-activity-time" class="activity-time"></span>
+                    </div>
+                  </div>
+                </div>
+                <div id="discord-no-activity">[ STANDBY // NO ACTIVE GAME ]</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Steam Accounts & Direct Channels -->
+        <section class="esp-panel esp-accounts-panel" aria-label="Danh sách tài khoản Steam">
+          <div class="esp-panel-head">
+            <h2 class="esp-title"><i class="fa-brands fa-steam"></i> Verified Accounts</h2>
+            <span class="esp-subcode">06 LINKS</span>
+          </div>
+
+          <div class="esp-accounts-list">
+            <a href="https://steamcommunity.com/profiles/76561199881574505" target="_blank" rel="noopener noreferrer"
+              class="esp-acc-btn">
+              <span>Steam Main</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561198755713182" target="_blank" rel="noopener noreferrer"
+              class="esp-acc-btn">
+              <span>Steam 2nd</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561198274802591" target="_blank" rel="noopener noreferrer"
+              class="esp-acc-btn">
+              <span>Faceit Acc</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://steamcommunity.com/profiles/76561198395580053" target="_blank" rel="noopener noreferrer"
+              class="esp-acc-btn">
+              <span>Premier Acc</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://discord.com/users/985537688159522847" target="_blank" rel="noopener noreferrer"
+              class="esp-acc-btn">
+              <span>Discord DM</span><i class="fa-brands fa-discord"></i>
+            </a>
+            <a href="mailto:work@thuysmao.com" class="esp-acc-btn">
+              <span>Work Email</span><i class="fa-regular fa-envelope"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMN 2: PRIMARY CS2 COMBAT TELEMETRY + CONFIG & GEAR -->
+      <div class="esp-col esp-col-center">
+        <section class="esp-panel esp-cs2-panel" aria-label="CS2 Combat Telemetry">
+          <div class="esp-panel-head">
+            <h2 class="esp-title"><i class="fa-solid fa-crosshairs"></i> Counter-Strike 2 Combat Telemetry</h2>
+            <span class="esp-subcode">LIVE STATS // 2026</span>
+          </div>
+
+          <div class="esp-hero-stats">
+            <!-- Faceit Level 10 Module -->
+            <div class="esp-faceit-box">
+              <div class="esp-faceit-top">
+                <img src="./assets/icon/faceiticon.png" alt="FACEIT" style="height: 15px;">
+                <span class="esp-lvl-tag">SKILL LVL 10</span>
+              </div>
+
+              <div class="esp-faceit-hero">
+                <div class="esp-faceit-hero-meta">
+                  <div class="esp-elo-big">2,583<small>ELO</small></div>
+                  <span class="esp-hero-wins">TOP TIER // SEA REGION</span>
+                </div>
+                <img src="./assets/pfp/faceit.png" alt="Level 10" class="esp-faceit-emblem">
+              </div>
+
+              <div class="esp-bars-group">
+                <div class="esp-bar-item">
+                  <div class="esp-bar-label"><span>K/D RATIO</span><strong>1.17</strong></div>
+                  <div class="esp-bar-track">
+                    <div class="esp-bar-fill" style="width: 78%;"></div>
+                  </div>
+                </div>
+                <div class="esp-bar-item">
+                  <div class="esp-bar-label"><span>HEADSHOT %</span><strong>57%</strong></div>
+                  <div class="esp-bar-track">
+                    <div class="esp-bar-fill" style="width: 57%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CS2 Premier Red Module -->
+            <div class="esp-premier-box">
+              <div class="esp-premier-top">
+                <img src="./assets/icon/premier.svg" alt="CS2 Premier" style="height: 17px;">
+                <span class="esp-ancient-tag">CURRENT PEAK</span>
+              </div>
+
+              <div class="esp-premier-hero">
+                <div class="esp-premier-hero-meta">
+                  <strong>SEASON 5 <span class="esp-yr">2026</span></strong>
+                  <span class="esp-hero-wins">23 WINS</span>
+                </div>
+                <div class="cs2rating ancient lg"><span>29<small>,037</small></span></div>
+              </div>
+
+              <div class="esp-season-rows">
+                <div class="esp-season-row">
+                  <span class="esp-s-name"><strong>SEASON 4</strong> <span class="esp-yr">2026</span></span>
+                  <span class="esp-s-wins">59W</span>
+                  <div class="cs2rating ancient"><span>27<small>,209</small></span></div>
+                </div>
+                <div class="esp-season-row">
+                  <span class="esp-s-name"><strong>SEASON 3</strong> <span class="esp-yr">2025</span></span>
+                  <span class="esp-s-wins">118W</span>
+                  <div class="cs2rating ancient"><span>25<small>,007</small></span></div>
+                </div>
+                <div class="esp-season-row esp-wingman-row" data-tooltip="Wingman (2v2): Supreme Master First Class">
+                  <span class="esp-s-name"><strong>WINGMAN</strong> <span class="esp-yr">2v2</span></span>
+                  <span></span>
+                  <span class="esp-wingman-badge">
+                    <img src="./assets/icon/wingman-smfc.svg" alt="Wingman SMFC">
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pro Player CS2 Settings & Hardware -->
+        <section class="esp-panel esp-config-panel" aria-label="Cấu hình CS2 và Gaming Gear">
+          <div class="esp-panel-head">
+            <h2 class="esp-title"><i class="fa-solid fa-microchip"></i> Pro Config, Crosshair &amp; Hardware Loadout</h2>
+            <span class="esp-subcode">1-CLICK COPY</span>
+          </div>
+          <div data-render-cs2-config></div>
+        </section>
+      </div>
+
+      <!-- COLUMN 3: VALORANT CAREER PEAKS + TACTICAL VINYL DECK -->
+      <div class="esp-col">
+        <section class="esp-panel esp-val-panel" aria-label="Lịch sử Rank Valorant">
+          <div class="esp-panel-head">
+            <h2 class="esp-title"><i class="fa-solid fa-bolt"></i> Valorant Career</h2>
+            <img src="./assets/icon/valorant.svg" alt="Valorant" style="height: 12px;">
+          </div>
+
+          <div class="esp-val-hero">
+            <img src="./assets/pfp/immo3.png" alt="Immortal 3">
+            <div>
+              <div class="esp-immo-accent" style="font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700;">ALL-TIME PEAK</div>
+              <div style="font-family: 'Chakra Petch', sans-serif; font-size: 20px; font-weight: 700;">IMMORTAL 3</div>
+              <div class="esp-muted-inline" style="font-size: 11px;">Episode 7 • 2023</div>
+            </div>
+          </div>
+
+          <table class="esp-val-table">
+            <tbody>
+              <tr>
+                <td><strong>EPISODE 2</strong> <span style="opacity:0.5;">(2021)</span></td>
+                <td>
+                  <span class="esp-val-badge">
+                    <img src="./assets/pfp/immo2.png" alt="IM2"> IMMORTAL 2
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>EPISODE 4</strong> <span style="opacity:0.5;">(2022)</span></td>
+                <td>
+                  <span class="esp-val-badge">
+                    <img src="./assets/pfp/immo1.png" alt="IM1"> IMMORTAL 1
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>EPISODE 6</strong> <span style="opacity:0.5;">(2023)</span></td>
+                <td>
+                  <span class="esp-val-badge">
+                    <img src="./assets/pfp/ascent3.png" alt="Asc3"> ASCENDANT 3
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>EPISODE 7</strong> <span style="opacity:0.5;">(2023)</span></td>
+                <td>
+                  <span class="esp-val-badge esp-immo-accent">
+                    <img src="./assets/pfp/immo3.png" alt="IM3"> IMMORTAL 3
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>EPISODE 8</strong> <span style="opacity:0.5;">(2024)</span></td>
+                <td>
+                  <span class="esp-val-badge">
+                    <img src="./assets/pfp/ascent2.png" alt="Asc2"> ASCENDANT 2
+                  </span>
+                </td>
+              </tr>
+              <tr class="esp-val-retired-row">
+                <td><strong>NOW</strong></td>
+                <td>
+                  <span class="esp-retired-pill">RETIRED</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Tactical Vinyl Audio Deck -->
+        <section class="esp-panel esp-audio-panel" aria-label="Trình phát nhạc đĩa than">
+          <div class="esp-panel-head">
+            <h2 class="esp-title"><i class="fa-solid fa-compact-disc"></i> Audio Deck</h2>
+            <span class="esp-subcode">CLICK DISC</span>
+          </div>
+
+          <div class="esp-vinyl-deck">
+            <div class="esp-vinyl-stage">
+              <div class="vinyl-disc" id="footer-vinyl">
+                <div class="vinyl-center" id="footer-vinyl-center"></div>
+              </div>
+
+              <div class="esp-track-readout">
+                <div class="music-title" id="footer-music-title">Not Playing</div>
+                <div class="music-artist" id="footer-music-artist">No audio active</div>
+              </div>
+            </div>
+
+            <div class="esp-audio-hud">
+              <div class="esp-seek-line">
+                <span id="music-cur-time">0:00</span>
+                <input type="range" id="music-seek-slider" class="music-seek-slider" min="0" max="100" value="0"
+                  aria-label="Tua nhạc">
+                <span id="music-dur-time">0:00</span>
+              </div>
+
+              <div class="esp-btn-row">
+                <button id="randomBtn" type="button" class="music-btn" data-tooltip="Đổi bài & nền"><i
+                    class="fas fa-random"></i></button>
+                <button id="playPauseBtn" type="button" class="music-btn" data-tooltip="Phát / Tạm dừng"><i
+                    class="fas fa-play"></i></button>
+                <button id="muteBtn" type="button" class="music-btn" data-tooltip="Tắt tiếng"><i
+                    class="fas fa-volume-down"></i></button>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="20"
+                  aria-label="Âm lượng">
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="esports-footer">
+      <span>&copy; 2026 THUYSMAO // ESPORTS TELEMETRY HUD EDITION</span>
+      <a href="https://www.dmca.com/Protection/Status.aspx?ID=7135a7d1-3571-47a8-a1e6-043b187408b0" target="_blank"
+        rel="noopener noreferrer">
+        <img src="https://images.dmca.com/Badges/dmca-badge-w150-5x1-06.png?ID=7135a7d1-3571-47a8-a1e6-043b187408b0"
+          alt="DMCA" style="height: 18px; vertical-align: middle;">
+      </a>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./assets/js/site-enhancements.js?v=9"></script>
+  <script src="./assets/js/lanyard.js?v=3"></script>
+  <script src="./assets/js/discord.js?v=7"></script>
+  <script src="./assets/js/title.js"></script>
+  <script src="./assets/js/username-animation.js"></script>
+  <script src="./assets/js/music-control.js?v=4"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="./assets/js/script.js?v=7" defer></script>
+</body>
+
+</html>
