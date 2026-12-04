@@ -329,45 +329,45 @@
   position: relative;
 }
 
-/* Visual CS2 Green Crosshair */
+/* Visual CS2 Cyan Crosshair (r:0 g:236 b:255 • size:2 • gap:1 • thickness:1) */
 .tm-crosshair-preview {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(0, 0, 0, 0.5) 100%);
+  background: radial-gradient(circle, rgba(0, 236, 255, 0.14) 0%, rgba(8, 12, 20, 0.72) 100%);
 }
 
 .tm-crosshair-preview .ch-line {
   position: absolute;
-  background: #00ff88;
-  box-shadow: 0 0 4px rgba(0, 255, 136, 0.8);
+  background: #00ecff;
+  box-shadow: 0 0 4px rgba(0, 236, 255, 0.75);
 }
 
 .tm-crosshair-preview .ch-top {
-  width: 2px;
-  height: 6px;
-  top: 8px;
+  width: 1.5px;
+  height: 5px;
+  top: 9px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .tm-crosshair-preview .ch-bottom {
-  width: 2px;
-  height: 6px;
-  bottom: 8px;
+  width: 1.5px;
+  height: 5px;
+  bottom: 9px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .tm-crosshair-preview .ch-left {
-  height: 2px;
-  width: 6px;
-  left: 8px;
+  height: 1.5px;
+  width: 5px;
+  left: 9px;
   top: 50%;
   transform: translateY(-50%);
 }
 
 .tm-crosshair-preview .ch-right {
-  height: 2px;
-  width: 6px;
-  right: 8px;
+  height: 1.5px;
+  width: 5px;
+  right: 9px;
   top: 50%;
   transform: translateY(-50%);
 }
