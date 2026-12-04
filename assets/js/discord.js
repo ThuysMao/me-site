@@ -92,6 +92,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Kết Nối (Connected Accounts)
     if (connListEl && Array.isArray(data?.connected_accounts)) {
+      const connCountEl = document.getElementById('dc-conn-count');
+      if (connCountEl) connCountEl.textContent = String(data.connected_accounts.length);
+
       if (data.connected_accounts.length === 0) {
         if (connSectionEl) connSectionEl.style.display = 'none';
         return;
@@ -186,6 +189,186 @@ document.addEventListener('DOMContentLoaded', () => {
   const initialJoinedEl = document.getElementById('discord-joined-date');
   if (initialJoinedEl) {
     initialJoinedEl.textContent = getJoinedDateFromSnowflake(userId);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // 🎮 DISCORD GAME WIDGETS SHELF & SEGMENTED TAB SWITCHER (Bento)
+  // ═══════════════════════════════════════════════════════════════════════
+  const KNOWN_DISCORD_GAMES = {
+    '1158877933042143272': {
+      id: '1158877933042143272',
+      name: 'Counter-Strike 2',
+      iconUrl: 'https://cdn.discordapp.com/app-icons/1158877933042143272/558f5a26ecb3b17c3dea3d15c1df537a.png?size=256',
+      coverUrl: 'https://cdn.discordapp.com/app-assets/1158877933042143272/694f0b895f21566723671fa6219c1001.png?size=512'
+    },
+    '1402418696126992445': {
+      id: '1402418696126992445',
+      name: 'League of Legends',
+      iconUrl: 'https://cdn.discordapp.com/app-icons/1402418696126992445/bbf8d5494cfb622e452facb7941b2ead.png?size=256',
+      coverUrl: ''
+    },
+    '1437509662303059998': {
+      id: '1437509662303059998',
+      name: 'Where Winds Meet',
+      iconUrl: 'https://cdn.discordapp.com/app-icons/1437509662303059998/54b48542501564ce5e9837f7fa3171a5.png?size=256',
+      coverUrl: ''
+    },
+    '1129504189991624774': {
+      id: '1129504189991624774',
+      name: 'Back 4 Blood',
+      iconUrl: 'https://cdn.discordapp.com/app-icons/1129504189991624774/a44b81baf894f8bda06f2cc777cec0e8.png?size=256',
+      coverUrl: ''
+    }
+  };
+
+  const DEFAULT_DISCORD_WIDGETS = [
+    {
+      data: {
+        type: 'favorite_games',
+        games: [{ game_id: '1158877933042143272', comment: 'Game rac', tags: ['better_than_you'] }]
+      }
+    },
+    {
+      data: {
+        type: 'current_games',
+        games: [
+          { game_id: '1402418696126992445', comment: null, tags: [] },
+          { game_id: '1437509662303059998', comment: null, tags: [] },
+          { game_id: '1129504189991624774', comment: null, tags: [] }
+        ]
+      }
+    }
+  ];
+
+  const GAME_TAG_LABELS = {
+    better_than_you: 'Better Than You',
+    tryhard: 'Tryhard',
+    casual: 'Casual',
+    completionist: '100% Clear',
+    carry: 'Hard Carry'
+  };
+
+  function formatGameTag(tag) {
+    if (!tag) return '';
+    if (GAME_TAG_LABELS[tag]) return GAME_TAG_LABELS[tag];
+    return String(tag)
+      .replace(/_/g, ' ')
+      .replace(/\b\w/g, (m) => m.toUpperCase());
+  }
+
+  document.querySelectorAll('[data-dc-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tabName = btn.getAttribute('data-dc-tab');
+      const isGames = tabName === 'games';
+      document.querySelectorAll('[data-dc-tab]').forEach((b) => {
+        const active = b.getAttribute('data-dc-tab') === tabName;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.getElementById('discord-connections-section')?.classList.toggle('dc-tab-hidden', isGames);
+      document.getElementById('discord-games-section')?.classList.toggle('dc-tab-hidden', !isGames);
+      const scroller = document.getElementById('dc-profile-scroll');
+      if (scroller) scroller.scrollTop = 0;
+    });
+  });
+
+  async function resolveDiscordGameMeta(gameId) {
+    const id = String(gameId);
+    if (KNOWN_DISCORD_GAMES[id]) return KNOWN_DISCORD_GAMES[id];
+
+    const cacheKey = `tm-dc-app-${id}`;
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) return JSON.parse(cached);
+    } catch (_) {}
+
+    try {
+      const res = await fetch(`https://discord.com/api/v9/applications/${encodeURIComponent(id)}/rpc`);
+      if (!res.ok) throw new Error('RPC failed');
+      const app = await res.json();
+      const resolved = {
+        id,
+        name: app.name || 'Discord Game',
+        iconUrl: app.icon
+          ? `https://cdn.discordapp.com/app-icons/${id}/${app.icon}.png?size=256`
+          : './assets/pfp/maomao.jpg',
+        coverUrl: app.cover_image
+          ? `https://cdn.discordapp.com/app-assets/${id}/${app.cover_image}.png?size=512`
+          : ''
+      };
+      KNOWN_DISCORD_GAMES[id] = resolved;
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(resolved));
+      } catch (_) {}
+      return resolved;
+    } catch (_) {
+      return { id, name: 'Game #' + id.slice(-4), iconUrl: './assets/pfp/maomao.jpg', coverUrl: '' };
+    }
+  }
+
+  async function renderDiscordWidgetsShelf(widgets) {
+    const shelfEl = document.getElementById('discord-games-shelf');
+    const countEl = document.getElementById('dc-games-count');
+    if (!shelfEl || !Array.isArray(widgets)) return;
+
+    const favBlock = widgets.find((w) => w?.data?.type === 'favorite_games');
+    const curBlock = widgets.find((w) => w?.data?.type === 'current_games');
+    const favGames = Array.isArray(favBlock?.data?.games) ? favBlock.data.games : [];
+    const curGames = Array.isArray(curBlock?.data?.games) ? curBlock.data.games : [];
+
+    if (countEl) countEl.textContent = String(favGames.length + curGames.length);
+
+    const allIds = [...new Set([...favGames, ...curGames].map((g) => g.game_id).filter(Boolean))];
+    const metaEntries = await Promise.all(allIds.map(async (id) => [String(id), await resolveDiscordGameMeta(id)]));
+    const metaMap = Object.fromEntries(metaEntries);
+
+    let html = '';
+    if (favGames.length > 0) {
+      const fav = favGames[0];
+      const meta = metaMap[String(fav.game_id)] || { name: 'Favorite Game', iconUrl: '', coverUrl: '' };
+      const tagBadge =
+        Array.isArray(fav.tags) && fav.tags.length > 0
+          ? `<span class="dc-fav-tag">${escapeHtml(formatGameTag(fav.tags[0]))}</span>`
+          : '';
+
+      html += `
+        <div class="dc-fav-game-card">
+          ${meta.coverUrl ? `<div class="dc-fav-game-bg" style="background-image:url('${escapeHtml(meta.coverUrl)}')"></div>` : ''}
+          <div class="dc-fav-top">
+            <img class="dc-game-icon" src="${escapeHtml(meta.iconUrl)}" alt="${escapeHtml(meta.name)}">
+            <div class="dc-fav-meta">
+              <div class="dc-fav-kicker-row">
+                <span class="dc-fav-pill"><i class="fa-solid fa-crown"></i> Game Tủ</span>
+                ${tagBadge}
+              </div>
+              <div class="dc-game-title">${escapeHtml(meta.name)}</div>
+            </div>
+          </div>
+          ${fav.comment ? `<p class="dc-fav-quote">“${escapeHtml(fav.comment)}”</p>` : ''}
+        </div>
+      `;
+    }
+
+    if (curGames.length > 0) {
+      html += `<span class="dc-cur-games-label">Đang cày gần đây (${curGames.length})</span>`;
+      html += `<div class="dc-cur-games-grid">`;
+      curGames.forEach((g) => {
+        const meta = metaMap[String(g.game_id)] || { name: 'Game', iconUrl: '' };
+        html += `
+          <div class="dc-cur-game-chip" data-tooltip="${escapeHtml(meta.name)}">
+            <img src="${escapeHtml(meta.iconUrl)}" alt="${escapeHtml(meta.name)}">
+            <span>${escapeHtml(meta.name)}</span>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    shelfEl.innerHTML = html;
+  }
+
+  if (document.getElementById('discord-games-shelf')) {
+    renderDiscordWidgetsShelf(DEFAULT_DISCORD_WIDGETS);
   }
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -452,7 +635,25 @@ document.addEventListener('DOMContentLoaded', () => {
       // 5. Bio, Joined Date & Connected Accounts
       renderDiscordProfileDetails(data);
 
-      // 6. Discord Animated Profile Effect (OG Version & Bento)
+      // 6. Discord Animated Nameplate & Game Widgets Shelf (Bento)
+      const npAsset = data?.user?.collectibles?.nameplate?.asset;
+      const npVideo = document.getElementById('dc-nameplate-video');
+      if (npAsset && npVideo) {
+        const base = `https://cdn.discordapp.com/assets/collectibles/${npAsset}`;
+        const nextWebm = `${base}asset.webm`;
+        const nextPoster = `${base}static.png`;
+        if (npVideo.getAttribute('src') !== nextWebm) {
+          npVideo.poster = nextPoster;
+          npVideo.src = nextWebm;
+        }
+        npVideo.play().catch(() => {});
+      }
+
+      if (Array.isArray(data?.widgets) && data.widgets.length > 0) {
+        renderDiscordWidgetsShelf(data.widgets);
+      }
+
+      // 7. Discord Animated Profile Effect (OG Version & Bento)
       const effectSkuId = data?.user_profile?.profile_effect?.sku_id || null;
       mountDiscordProfileEffect(effectSkuId);
     })
