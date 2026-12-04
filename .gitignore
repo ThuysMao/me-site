@@ -1,5 +1,9 @@
 assets/back/video1.mp4
 
+# local design notes & previews
+bento-ideas.txt
+bento-ideas-preview/
+
 # wrangler files
 .wrangler
 .dev.vars*
