@@ -1,24 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 50/50 Default Entry Router (Bento vs Esports) — OG Version chỉ mở khi chọn ở thanh dưới (?view=og) -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('view') !== 'og') {
+        var target = Math.random() < 0.5 ? './index-bento.html' : './index-esports.html';
+        window.location.replace(target + window.location.search);
+      }
+    })();
+  </script>
   <meta name="theme-color" content="#09090b">
   <title>THUYSMAO</title>
-  <meta name="keywords" content="thuysmao, portfolio, Discord, Steam, Faceit, CS2, Premier, Valorant">
+  <meta name="description"
+    content="Không gian cá nhân của ThuysMao — CS2 Faceit Level 10 (2583 ELO), Premier 29K+, Valorant Immortal 3, trạng thái Discord thời gian thực và cấu hình thi đấu.">
+  <meta name="keywords" content="thuysmao, portfolio, Discord, Steam, Faceit, CS2, Premier, Valorant, Maomao">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://thuysmao.com/" />
-  <meta name="shimejiBrowserExtensionId" content="gohjpllcolmccldfdggmamodembldgpc" data-version="2.0.5">
 
-  <!-- DevTools Blocker -->
-  <script src="https://cdn.jsdelivr.net/npm/disable-devtool"></script>
+  <!-- DevTools Protection (chỉ kích hoạt trên domain thật để thuận tiện test localhost) -->
+  <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
+  <script>
+    if (window.DisableDevtool && !['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+      window.DisableDevtool();
+    }
+  </script>
 
   <!-- Open Graph / Discord Embed -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thuysmao.com/" />
   <meta property="og:site_name" content="THUYSMAO" />
   <meta property="og:title" content="THUYSMAO" />
+  <meta property="og:description"
+    content="Explore the personal dashboard, CS2 Faceit Level 10 telemetry, and live Discord status of ThuysMao." />
   <meta property="og:image" content="https://thuysmao.com/assets/favico/overview.png" />
   <meta property="og:image:secure_url" content="https://thuysmao.com/assets/favico/overview.png" />
   <meta property="og:image:type" content="image/png" />
@@ -31,22 +49,22 @@
   <meta name="twitter:title" content="THUYSMAO" />
   <meta name="twitter:image" content="https://thuysmao.com/assets/favico/overview.png" />
 
-  <meta name="dmca-site-verification" content="YOUR-CODE" />
-
   <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=MedievalSharp&display=swap"
+    rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="./assets/css/tilt-effect.css">
+  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./assets/css/tilt-effect.css?v=3">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=10">
 
-  <!-- Icon -->
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
-
 </head>
 
 <body>
@@ -58,299 +76,335 @@
     <canvas id="shinkai-rain"></canvas>
     <div class="shinkai-aura"></div>
 
-    <!-- Authentic User Skip Button -->
-    <button id="skip-button">𝚜𝚔𝚒𝚙</button>
+    <button id="skip-button" type="button">𝚜𝚔𝚒𝚙</button>
 
     <div class="shinkai-stage">
-      <div class="shinkai-badge" id="s-badge"></div>
+      <div class="shinkai-badge" id="s-badge">KOTONOHA NO NIWA • MAN'YŌSHŪ</div>
       <div class="shinkai-poem">
         <p class="s-line" id="sl-0">…Dẫu sấm không vang dội</p>
         <p class="s-line" id="sl-1">dù mưa chẳng tuôn rơi…</p>
         <p class="s-line" id="sl-2">Chỉ cần em mong muốn</p>
         <p class="s-line" id="sl-3">thì ta sẽ chẳng rời.</p>
       </div>
-      <div class="shinkai-author" id="s-author"></div>
+      <div class="shinkai-author" id="s-author">— ThuysMao —</div>
       <div class="shinkai-hint"><i class="fa-regular fa-hand-pointer"></i> Nhấn Space hoặc Click để vào</div>
     </div>
   </div>
 
-  <a id="github-link-button" href="https://github.com/ThuysMao/me-site" target="_blank" rel="noopener noreferrer"
-    class="custom-cursor">𝚜𝚘𝚞𝚛𝚌𝚎 𝚌𝚘𝚍𝚎</a>
-  <!-- Thêm heading chính cho SEO -->
+  <!-- SEO Main Heading -->
   <h1 style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">ThuysMao Portfolio</h1>
 
-  <!-- Overlays -->
-  <div id="blur-overlay"></div>
+  <!-- Ambient Top Hairline & Background Layers -->
   <div id="rainbow"></div>
-  <div id="clock"></div>
-
-  <video id="myVideo" muted playsinline></video>
-  <audio id="myAudio"></audio>
-
-  <!-- Dark Overlay -->
+  <div id="bg-wallpaper" aria-hidden="true"></div>
+  <audio id="myAudio" preload="metadata"></audio>
   <div id="video-overlay"></div>
 
-  <!-- Clock -->
-  <div id="clock-date"></div>
-
-  <!-- Blurred Box with Profile -->
-  <div id="blurred-box" class="tilt-element">
-    <!-- Banner -->
-    <div id="profile-banner"></div>
-
-    <!-- Avatar -->
-    <div class="profile-picture-container">
-      <img id="profile-picture" src="./assets/pfp/default.jpg" alt="ThuysMao Profile Picture">
-      <div id="discord-sync-indicator" class="sync-indicator"><i class="fab fa-discord"></i></div>
-
-      <!-- Custom Status Bubble -->
-      <div id="custom-status-bubble" class="custom-status-hidden">
-        <img id="custom-status-emoji" src="" alt="emoji" class="custom-status-hidden">
-        <span id="custom-status-text"></span>
-      </div>
-    </div>
-    <img id="avatar-frame" src="" alt="Avatar Frame">
-
-    <!-- Username -->
-    <p id="username-container">
-      <span id="username">ThuysMao</span><span id="typing-cursor">|</span>
-      <span id="seo-username" aria-hidden="false" style="position: absolute; left: -9999px;"></span>
-    </p>
-
-    <!-- Badges -->
-    <div class="badges-container">
-      <img src="./assets/badge/nitro.png" alt="Discord Nitro Badge">
-      <img src="./assets/badge/f9f14cb0-9829-4556-a144-94b0aa0d508a.webp" alt="Special Badge">
-      <img src="./assets/badge/1837-evolving-badge-nitro-24-months.png" alt="24 Month Nitro Boost Badge">
-      <img src="./assets/badge/completed-a-quest.png" alt="Quest Completion Badge">
-      <img src="./assets/badge/discord.png" alt="Discord Early Supporter Badge">
-      <img src="./assets/badge/Discord_Partner_Server_Owner_Badge.png" alt="Discord Partnered Server Owner Badge">
-      <img src="./assets/badge/active-developer.png" alt="Discord Active Developer Badge">
-    </div>
-
-    <!-- Music Controls -->
-    <div class="music-controls">
-      <button id="randomBtn" class="music-btn"><i class="fas fa-random"></i></button>
-      <button id="playPauseBtn" class="music-btn"><i class="fas fa-pause"></i></button>
-      <button id="muteBtn" class="music-btn"><i class="fas fa-volume-up"></i></button>
-      <div class="volume-container">
-        <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="100">
-      </div>
-    </div>
-
-    <!-- Discord Widget -->
-    <div class="discord-widget">
-      <div class="discord-content">
-        <div class="discord-icon">
-          <img id="discord-avatar" src="" alt="Discord User Avatar">
-        </div>
-        <div class="discord-meta">
-          <div class="discord-name-wrapper">
-            <b id="discord-username"></b>
-          </div>
-          <div>
-            <span id="discord-status-dot"></span>
-            <span id="discord-status-text"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="discord-activity">
-        <div id="discord-activity-info" class="hidden">
-          <div id="discord-album-art"></div>
-
-          <div class="discord-activity-content">
-            <span id="discord-activity-name"></span>
-            <span id="discord-activity-details"></span>
-            <span id="discord-activity-state"></span>
-            <span id="discord-activity-large-text" class="activity-extra"></span>
-            <span id="discord-activity-small-text" class="activity-extra"></span>
-            <span id="discord-activity-time" class="activity-time"></span>
-          </div>
-        </div>
-
-        <div id="discord-no-activity">Đang không làm gì cả :D</div>
-      </div>
-    </div>
+  <!-- Top HUD Clock & Quick Actions -->
+  <div id="clock-date" data-reveal-after-intro></div>
+  <div class="top-right-actions" data-reveal-after-intro>
+    <button type="button" class="top-pill-btn" data-toggle-color-mode>
+      <i class="fa-solid fa-sun"></i>
+      <span data-theme-label>Sáng</span>
+    </button>
+    <button type="button" class="top-pill-btn" data-open-gear-modal data-tooltip="Xem CS2 Crosshair, Config & Gaming Gear">
+      <i class="fa-solid fa-sliders"></i>
+      <span>CS2 &amp; Gear</span>
+    </button>
+    <a id="github-link-button" class="top-pill-btn custom-cursor" href="https://github.com/ThuysMao/me-site"
+      target="_blank" rel="noopener noreferrer" data-tooltip="Mã nguồn trên GitHub">
+      <i class="fa-brands fa-github"></i>
+      <span>𝚜𝚘𝚞𝚛𝚌𝚎 𝚌𝚘𝚍𝚎</span>
+    </a>
   </div>
 
-  <div id="page">
-    <div id="scroll-container">
-      <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+  <!-- Main Hero Stage (Centered Card + Responsive Telemetry) -->
+  <main class="shinkai-hero-stage">
+    <!-- Frosted Profile Card -->
+    <section id="blurred-box" class="tilt-element" aria-label="Hồ sơ ThuysMao">
+      <div id="discord-profile-effect" class="discord-profile-effect" aria-hidden="true"></div>
+      <div id="profile-banner"></div>
+
+      <div class="profile-header-row">
+        <div class="profile-picture-container">
+          <img id="profile-picture" src="./assets/pfp/maomao.jpg" alt="ThuysMao Profile Picture">
+          <img id="avatar-frame" src="" alt="Discord Avatar Frame">
+          <div id="discord-sync-indicator" class="sync-indicator"><i class="fab fa-discord"></i></div>
+
+          <!-- Custom Status Bubble -->
+          <div id="custom-status-bubble" class="custom-status-hidden">
+            <img id="custom-status-emoji" src="" alt="emoji" class="custom-status-hidden">
+            <span id="custom-status-text"></span>
+          </div>
+        </div>
+
+        <!-- Discord Badges with Tooltips -->
+        <div class="badges-container">
+          <img src="./assets/badge/nitro.png" alt="Discord Nitro">
+          <img src="./assets/badge/f9f14cb0-9829-4556-a144-94b0aa0d508a.webp" alt="Orb Profile Badge">
+          <img src="./assets/badge/1837-evolving-badge-nitro-24-months.png" alt="24 Month Nitro Boost">
+          <img src="./assets/badge/completed-a-quest.png" alt="Quest Completed">
+          <img src="./assets/badge/discord.png" alt="Early Supporter">
+          <img src="./assets/badge/Discord_Partner_Server_Owner_Badge.png" alt="Partnered Server Owner">
+          <img src="./assets/badge/active-developer.png" alt="Active Developer">
+        </div>
+      </div>
+
+      <div class="profile-identity-row">
+        <p id="username-container">
+          <span id="username">ThuysMão</span><span id="typing-cursor">|</span>
+        </p>
+      </div>
+
+      <div class="profile-card-body">
+        <!-- Real-time Discord Presence Widget -->
+        <div class="discord-widget">
+          <div class="discord-content">
+            <div class="discord-icon">
+              <img id="discord-avatar" src="./assets/pfp/maomao.jpg" alt="Discord User Avatar">
+              <span id="discord-status-dot" class="status-offline"></span>
+            </div>
+            <div class="discord-meta">
+              <div class="discord-name-wrapper">
+                <b id="discord-username">thuysmao</b>
+              </div>
+              <span id="discord-status-text">Offline</span>
+            </div>
+          </div>
+
+          <div class="discord-activity">
+            <div id="discord-activity-info" class="hidden">
+              <div id="discord-album-art"></div>
+              <div class="discord-activity-content">
+                <span id="discord-activity-name"></span>
+                <span id="discord-activity-details"></span>
+                <span id="discord-activity-state"></span>
+                <span id="discord-activity-large-text" class="activity-extra"></span>
+                <span id="discord-activity-small-text" class="activity-extra"></span>
+                <span id="discord-activity-time" class="activity-time"></span>
+              </div>
+            </div>
+
+            <div id="discord-no-activity">Đang không làm gì cả :D</div>
+          </div>
+        </div>
+
+        <!-- Integrated Audio Player -->
+        <div class="music-controls">
+          <div class="music-now-row">
+            <div class="music-now-meta">
+              <i class="fa-solid fa-music"></i>
+              <span class="music-now-title" data-local-track-title>Loading…</span>
+              <span class="music-now-sep">—</span>
+              <span class="music-now-artist" data-local-track-artist></span>
+            </div>
+            <span class="music-time-badge">
+              <span id="music-cur-time">0:00</span> / <span id="music-dur-time">0:00</span>
+            </span>
+          </div>
+
+          <input type="range" id="music-seek-slider" class="music-seek-slider" min="0" max="100" value="0"
+            aria-label="Thanh tiến trình bài hát">
+
+          <div class="music-buttons-row">
+            <button id="randomBtn" type="button" class="music-btn" data-tooltip="Đổi bài & hình nền ngẫu nhiên">
+              <i class="fas fa-random"></i>
+            </button>
+            <button id="playPauseBtn" type="button" class="music-btn" data-tooltip="Phát / Tạm dừng">
+              <i class="fas fa-play"></i>
+            </button>
+            <button id="muteBtn" type="button" class="music-btn" data-tooltip="Bật / Tắt tiếng">
+              <i class="fas fa-volume-down"></i>
+            </button>
+            <div class="volume-container">
+              <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="20"
+                aria-label="Âm lượng">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitive Gaming Telemetry (Fixed top-left on Desktop, stacked cleanly on Mobile) -->
+    <aside class="game-stats-container game-stats-floating" aria-label="Thống kê CS2 và Valorant">
+      <!-- Faceit Level 10 -->
+      <div class="faceit">
+        <div class="faceit-row">
+          <div class="faceit-brand">
+            <img src="./assets/icon/faceiticon.png" alt="FACEIT" class="faceit-logo">
+            <img src="./assets/pfp/faceit.png" alt="Faceit Level 10" class="faceit-icon">
+          </div>
+          <div class="faceit-metrics">
+            <div class="csstats-col">
+              <span class="csstats-label">ELO</span>
+              <span class="csstats-value-lg" style="color: #ff6933;">2583</span>
+            </div>
+            <div class="csstats-col">
+              <span class="csstats-label">KDR</span>
+              <span class="csstats-value-lg">1.17</span>
+            </div>
+            <div class="csstats-col">
+              <span class="csstats-label">HS%</span>
+              <span class="csstats-value-lg">57%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-split-grid">
+        <!-- CS2 Premier -->
+        <div class="premier">
+          <div class="stats-card-header">
+            <img src="./assets/icon/premier.svg" alt="CS2 Premier" style="height: 16px; width: auto;">
+          </div>
+          <div class="csstats-main">
+            <div class="csstats-col" style="align-items: flex-start;">
+              <span class="csstats-label">S5 <span class="yr">2026</span></span>
+              <span class="csstats-value-lg" style="font-size: 13px;">23W</span>
+            </div>
+            <div class="csstats-col" style="align-items: flex-end;">
+              <span class="csstats-label">BEST</span>
+              <div class="cs2rating ancient"><span>29<small>,037</small></span></div>
+            </div>
+          </div>
+
+          <table class="csstats-table">
+            <thead>
+              <tr>
+                <th>SEASON</th>
+                <th>W</th>
+                <th>BEST</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S4</strong> <span class="yr">26</span></td>
+                <td>59</td>
+                <td>
+                  <div class="cs2rating ancient"><span>27<small>,209</small></span></div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>S3</strong> <span class="yr">25</span></td>
+                <td>118</td>
+                <td>
+                  <div class="cs2rating ancient"><span>25<small>,007</small></span></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="wingman-strip" data-tooltip="Wingman: Supreme Master First Class">
+            <span class="wingman-label">WINGMAN</span>
+            <img src="./assets/icon/wingman-smfc.svg" alt="Wingman SMFC" class="wingman-icon">
+          </div>
+        </div>
+
+        <!-- Valorant Peak Ranks -->
+        <div class="valorant">
+          <div class="stats-card-header">
+            <img src="./assets/icon/valorant.svg" alt="Valorant" style="height: 12px; width: auto;">
+          </div>
+          <table class="csstats-table">
+            <thead>
+              <tr>
+                <th>EPISODE</th>
+                <th>PEAK</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ep 2</strong> <span class="yr">21</span></td>
+                <td>
+                  <span class="val-rank-cell">
+                    <img src="./assets/pfp/immo2.png" alt="Immortal 2" class="valorant-icon">
+                    <span class="yr">IM2</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ep 4</strong> <span class="yr">22</span></td>
+                <td>
+                  <span class="val-rank-cell">
+                    <img src="./assets/pfp/immo1.png" alt="Immortal 1" class="valorant-icon">
+                    <span class="yr">IM1</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ep 6</strong> <span class="yr">23</span></td>
+                <td>
+                  <span class="val-rank-cell">
+                    <img src="./assets/pfp/ascent3.png" alt="Ascendant 3" class="valorant-icon">
+                    <span class="yr">Asc3</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ep 7</strong> <span class="yr">23</span></td>
+                <td>
+                  <span class="val-rank-cell">
+                    <img src="./assets/pfp/immo3.png" alt="Immortal 3" class="valorant-icon">
+                    <span class="yr">IM3</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ep 8</strong> <span class="yr">24</span></td>
+                <td>
+                  <span class="val-rank-cell">
+                    <img src="./assets/pfp/ascent2.png" alt="Ascendant 2" class="valorant-icon">
+                    <span class="yr">Asc2</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table> 
+
+          <div class="wingman-strip val-status-strip">
+            <span class="wingman-label">NOW</span>
+            <span class="val-retired-pill">RETIRED</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Smooth CSS Ticker Pill -->
+    <div id="scroll-container" data-reveal-after-intro>
+      <div class="ticker-track">
         <a href="./assets/music/checkthisout.mp4" download>
           Ấn vào đây đi có cái hay lắm
-          <img src="./assets/pfp/smile.png" alt="Smile Icon" height="20"
-            style="vertical-align: middle; margin-left: 8px;" />
+          <img src="./assets/pfp/smile.png" alt="Smile" height="18">
         </a>
-      </marquee>
+        <a href="./assets/music/checkthisout.mp4" download aria-hidden="true">
+          Ấn vào đây đi có cái hay lắm
+          <img src="./assets/pfp/smile.png" alt="Smile" height="18">
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🎛️ CS2 CONFIG & GAMING GEAR MODAL -->
+  <div id="gear-config-modal" class="gear-modal-backdrop" aria-hidden="true" role="dialog"
+    aria-labelledby="gear-modal-heading">
+    <div class="gear-modal-dialog" data-lenis-prevent>
+      <div class="gear-modal-header">
+        <h2 class="gear-modal-title" id="gear-modal-heading">
+          <i class="fa-solid fa-crosshairs"></i>
+          CS2 Pro Config &amp; Gaming Gear
+        </h2>
+        <button type="button" class="gear-modal-close" data-close-gear-modal aria-label="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div data-render-cs2-config></div>
     </div>
   </div>
 
-  <!-- Game Stats Container -->
-  <div class="game-stats-container">
-    <!-- Faceit Info Box -->
-    <div class="faceit">
-      <div class="csstats-main"
-        style="align-items: center; justify-content: space-between; border: none; background: transparent; padding: 0; width: 100%;">
-        <img src="./assets/icon/faceiticon.png" alt="FACEIT Logo" class="faceit-logo" style="height: 20px;">
-        <span style="color: #fff; font-size: 14px; font-weight: bold;">&mdash;</span>
-
-        <div style="display: flex; align-items: center; gap: 20px;">
-          <img src="./assets/pfp/faceit.png" alt="Faceit Rank Icon" class="faceit-icon" style="width: 34px;">
-          <div class="csstats-col">
-            <span class="csstats-label">ELO</span>
-            <span class="csstats-value-lg">2583</span>
-          </div>
-          <div class="csstats-col">
-            <span class="csstats-label">KDR</span>
-            <span class="csstats-value-lg" style="color: #bbb;">1.17</span>
-          </div>
-          <div class="csstats-col">
-            <span class="csstats-label">HS%</span>
-            <span class="csstats-value-lg" style="color: #bbb;">57%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <div class="premier" style="flex: 1; min-width: 200px;">
-        <div style="display: flex; justify-content: center; margin-bottom: 8px;">
-          <img src="./assets/icon/premier.svg" alt="Premier"
-            style="height: 20px; width: auto; object-fit: contain; margin-bottom: 6px;">
-        </div>
-        <div class="csstats-main" style="justify-content: space-between;">
-          <div class="csstats-col" style="align-items: flex-start; padding-left: 8px;">
-            <span class="csstats-label">SEASON</span>
-            <span class="csstats-value-lg" style="font-size: 20px; margin-top: 5px;">S5 <span class="yr"
-                style="font-size: 11px; color: #666; font-weight: normal;">2026</span></span>
-          </div>
-
-          <div class="csstats-col" style="align-items: center;">
-            <span class="csstats-label">WINS</span>
-            <span class="csstats-value-lg">23</span>
-          </div>
-
-          <div class="csstats-col" style="align-items: center; padding-right: 8px;">
-            <span class="csstats-label">BEST</span>
-            <div class="cs2rating ancient sm"><span class="">29<small>,037</small></span></div>
-          </div>
-        </div>
-
-        <table class="csstats-table">
-          <thead>
-            <tr>
-              <th>SEASON</th>
-              <th>WINS</th>
-
-              <th>BEST</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>S4</strong> <span class="yr">2026</span></td>
-              <td><strong>59</strong></td>
-
-              <td>
-                <div class="cs2rating ancient sm"><span class="">27<small>,209</small></span></div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>S3</strong> <span class="yr">2025</span></td>
-              <td><strong>118</strong></td>
-
-              <td>
-                <div class="cs2rating ancient sm"><span class="">25<small>,007</small></span></div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="valorant" style="flex: 1; min-width: 200px;">
-        <div style="display: flex; justify-content: center; margin-bottom: 8px;">
-          <img src="./assets/icon/valorant.svg" alt="Valorant" style="height: 14px; width: auto; object-fit: contain;">
-        </div>
-        <table class="csstats-table">
-          <thead>
-            <tr>
-              <th>EPISODE</th>
-              <th>PEAK RANK</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Ep 2</strong> <span class="yr">2021</span></td>
-              <td>
-                <div style="display: flex; justify-content: center;">
-                  <div style="display: flex; align-items: center; width: 65px;">
-                    <img src="./assets/pfp/immo2.png" alt="Valorant Rank Icon" class="valorant-icon">
-                    <span class="yr" style="margin-left: 8px;">IM2</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Ep 4</strong> <span class="yr">2022</span></td>
-              <td>
-                <div style="display: flex; justify-content: center;">
-                  <div style="display: flex; align-items: center; width: 65px;">
-                    <img src="./assets/pfp/immo1.png" alt="Valorant Rank Icon" class="valorant-icon">
-                    <span class="yr" style="margin-left: 8px;">IM1</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Ep 6</strong> <span class="yr">2023</span></td>
-              <td>
-                <div style="display: flex; justify-content: center;">
-                  <div style="display: flex; align-items: center; width: 65px;">
-                    <img src="./assets/pfp/ascent3.png" alt="Valorant Rank Icon" class="valorant-icon">
-                    <span class="yr" style="margin-left: 8px;">Asc3</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Ep 7</strong> <span class="yr">2023</span></td>
-              <td>
-                <div style="display: flex; justify-content: center;">
-                  <div style="display: flex; align-items: center; width: 65px;">
-                    <img src="./assets/pfp/immo3.png" alt="Valorant Rank Icon" class="valorant-icon">
-                    <span class="yr" style="margin-left: 8px;">IM3</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Ep 8</strong> <span class="yr">2024</span></td>
-              <td>
-                <div style="display: flex; justify-content: center;">
-                  <div style="display: flex; align-items: center; width: 65px;">
-                    <img src="./assets/pfp/ascent2.png" alt="Valorant Rank Icon" class="valorant-icon">
-                    <span class="yr" style="margin-left: 8px;">Asc2</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toggle Buttons -->
-  <div id="media-toggle-buttons">
-    <i id="toggleIcon" class="fa-solid fa-image"></i>
-  </div>
-
-
-  <!-- White Footer Section -->
+  <!-- 💿 FOOTER SECTION -->
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-left">
-        <!-- Col 1: About -->
         <div class="footer-col footer-about">
           <h3 class="footer-logo">
             <img src="./assets/pfp/darklogo.png" alt="ThuysMao" class="logo-light-theme">
@@ -358,7 +412,6 @@
           </h3>
         </div>
 
-        <!-- Col 2: Info -->
         <div class="footer-col footer-info">
           <ul class="footer-links">
             <li>
@@ -366,16 +419,6 @@
                 <i class="fa-regular fa-envelope"></i> <span>work@thuysmao.com</span>
               </a>
             </li>
-            <!-- <li>
-              <a href="tel:" class="custom-cursor">
-                <i class="fa-solid fa-phone"></i> <span>phone</span>
-              </a>
-            </li> -->
-            <!-- <li>
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="custom-cursor">
-                <i class="fa-brands fa-facebook"></i> <span>facebook.com</span>
-              </a>
-            </li> -->
             <li>
               <a href="https://discord.com/users/985537688159522847" target="_blank" rel="noopener noreferrer"
                 class="custom-cursor">
@@ -384,7 +427,7 @@
             </li>
             <li>
               <a href="https://github.com/ThuysMao" target="_blank" rel="noopener noreferrer" class="custom-cursor">
-                <i class="fa-brands fa-github"></i> <span>github.com</span>
+                <i class="fa-brands fa-github"></i> <span>github.com/ThuysMao</span>
               </a>
             </li>
             <li>
@@ -394,13 +437,13 @@
               </a>
             </li>
             <li>
-              <a href="http://steamcommunity.com/profiles/76561198755713182" target="_blank" rel="noopener noreferrer"
+              <a href="https://steamcommunity.com/profiles/76561198755713182" target="_blank" rel="noopener noreferrer"
                 class="custom-cursor">
                 <i class="fa-brands fa-steam"></i> <span>second account</span>
               </a>
             </li>
             <li>
-              <a href="http://steamcommunity.com/profiles/76561198274802591" target="_blank" rel="noopener noreferrer"
+              <a href="https://steamcommunity.com/profiles/76561198274802591" target="_blank" rel="noopener noreferrer"
                 class="custom-cursor">
                 <i class="fa-brands fa-steam"></i> <span>faceit account</span>
               </a>
@@ -414,14 +457,14 @@
             <li class="clock-item">
               <i class="fa-regular fa-clock"></i>
               <span>UTC +7</span>
-              <span class="timezone-time" id="time-hcm">11:41:51</span>
+              <span class="timezone-time" id="time-hcm">--:--:--</span>
               <span class="timezone-label">Asia/Ho_Chi_Minh</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Right Column: Spotify-style spinning disc and song title below it -->
+      <!-- Interactive Spinning Vinyl (Click to Play/Pause) -->
       <div class="footer-right">
         <div class="music-disc-container">
           <div class="vinyl-disc" id="footer-vinyl">
@@ -443,154 +486,54 @@
           <img src="https://images.dmca.com/Badges/dmca-badge-w150-5x1-06.png?ID=7135a7d1-3571-47a8-a1e6-043b187408b0"
             alt="DMCA.com Protection Status" style="height:21px;" />
         </a>
-        <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"> </script>
-        <span style="flex-basis: 100%; text-align: center; font-size: 9px; margin-top: 5px; opacity: 0.8;">(với sự giúp
-          đỡ của ChatGPT, Gemini, VSCode, Cursor, Antigravity IDE, ULTRACODE và ăn cắp 1 chút của vhming)</span>
+        <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+        <span style="flex-basis: 100%; text-align: center; font-size: 9.5px; margin-top: 4px; opacity: 0.75;">(với sự
+          giúp đỡ của ChatGPT, Gemini, VSCode, Cursor, Antigravity IDE, ULTRACODE và ăn cắp 1 chút của vhming)</span>
       </p>
     </div>
 
-    <!-- Theme Toggle Button -->
-    <button id="theme-toggle-btn" class="theme-toggle-btn" title="Chuyển đổi giao diện">
+    <button id="theme-toggle-btn" type="button" class="theme-toggle-btn" data-tooltip="Đổi giao diện Sáng / Tối cho Footer">
       <i class="fas fa-moon" id="theme-icon"></i>
     </button>
   </footer>
 
-  <!-- Thêm dữ liệu có cấu trúc (schema.org) cơ bản -->
+  <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "ThuysMao",
-  "description": "Explore the personal dashboard, CS2 Faceit Level 10 telemetry, gaming battlestation, and competitive identity of ThuysMao.",
-  "url": "https://thuysmao.com/",
-  "image": "https://thuysmao.com/assets/favico/overview.png",
-  "sameAs": [
-    "https://discord.com/users/985537688159522847",
-    "https://steamcommunity.com/profiles/76561199881574505/",
-    "https://kusuriya.fandom.com/wiki/Maomao"
-  ]
-}
-</script>
-
-  <script>
-    window.footerMusicState = {
-      spotifyActive: false,
-      spotifyTitle: '',
-      spotifyArtist: '',
-      spotifyCover: '',
-      localActive: false,
-      localTitle: '',
-      localArtist: '',
-      localCover: '',
-      localLink: '',
-      localPlaying: false
-    };
-
-    window.refreshFooterMusicDisplay = function () {
-      const state = window.footerMusicState;
-      let title = 'Not Playing';
-      let artist = 'No audio active';
-      let cover = '';
-      let playing = false;
-      let link = '';
-
-      if (state.spotifyActive) {
-        title = state.spotifyTitle;
-        artist = state.spotifyArtist;
-        cover = state.spotifyCover;
-        playing = true;
-      } else if (state.localActive) {
-        title = state.localTitle;
-        artist = state.localArtist;
-        cover = state.localCover;
-        playing = state.localPlaying;
-        link = state.localLink || '';
-      }
-
-      const vinyl = document.getElementById('footer-vinyl');
-      const center = document.getElementById('footer-vinyl-center');
-      const titleEl = document.getElementById('footer-music-title');
-      const artistEl = document.getElementById('footer-music-artist');
-
-      if (titleEl) {
-        if (link) {
-          titleEl.innerHTML = `<a href="${link}" target="_blank" rel="noopener noreferrer" class="music-title-link">${title}</a>`;
-        } else {
-          titleEl.textContent = title;
-        }
-      }
-      if (artistEl) artistEl.textContent = artist;
-
-      if (center) {
-        if (cover) {
-          center.style.backgroundImage = `url("${cover}")`;
-          center.style.backgroundSize = 'cover';
-        } else {
-          center.style.backgroundImage = 'none';
-        }
-      }
-
-      if (vinyl) {
-        if (playing) {
-          vinyl.classList.add('playing');
-        } else {
-          vinyl.classList.remove('playing');
-        }
-      }
-    };
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "ThuysMao",
+    "description": "Explore the personal dashboard, CS2 Faceit Level 10 telemetry, gaming battlestation, and competitive identity of ThuysMao.",
+    "url": "https://thuysmao.com/",
+    "image": "https://thuysmao.com/assets/favico/overview.png",
+    "sameAs": [
+      "https://discord.com/users/985537688159522847",
+      "https://steamcommunity.com/profiles/76561199881574505/",
+      "https://github.com/ThuysMao"
+    ]
+  }
   </script>
 
-  <!-- Custom Scrollbar -->
+  <!-- Custom Dot Scrollbar -->
   <div class="dot-scrollbar">
     <div class="scrollbar-track">
       <div class="track-line"></div>
       <div class="scrollbar-dot" style="top: 0%;">
         <div class="dot-inner"></div>
-        <div class="dot-glow"></div>
       </div>
     </div>
   </div>
 
-  <!-- Discord Clan Click Handler -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      document.body.addEventListener('click', function (e) {
-        const clanContainer = e.target.closest('#discord-clan-container');
-        if (clanContainer) {
-          // Ripple effect
-          const ripple = document.createElement('span');
-          ripple.classList.add('clan-ripple');
-          const rect = clanContainer.getBoundingClientRect();
-          const size = Math.max(rect.width, rect.height);
-          ripple.style.width = ripple.style.height = size + 'px';
-          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-          clanContainer.appendChild(ripple);
-          ripple.addEventListener('animationend', () => ripple.remove());
-
-          // Open Discord invite after short delay
-          setTimeout(function () {
-            window.open('https://discord.com/invite/nhatremeogiat', '_blank', 'noopener,noreferrer');
-          }, 300);
-        }
-      });
-    });
-  </script>
-
-  <!-- Scripts -->
-
-  <script src="./assets/js/lanyard.js"></script>
-  <script src="./assets/js/discord.js?v=2"></script>
-
+  <!-- Core Scripts -->
+  <script src="./assets/js/site-enhancements.js?v=9"></script>
+  <script src="./assets/js/lanyard.js?v=3"></script>
+  <script src="./assets/js/discord.js?v=7"></script>
   <script src="./assets/js/title.js"></script>
   <script src="./assets/js/username-animation.js"></script>
-  <script src="./assets/js/music-control.js"></script>
-  <script src="./assets/js/tilt-effect.js"></script>
-
+  <script src="./assets/js/music-control.js?v=4"></script>
+  <script src="./assets/js/tilt-effect.js?v=2"></script>
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-
-  <script src="./assets/js/script.js" defer></script>
-
+  <script src="./assets/js/script.js?v=7" defer></script>
 </body>
 
 </html>
