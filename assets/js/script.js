@@ -21,7 +21,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const gameBadges = document.querySelectorAll('.faceit, .premier, .valorant');
 
   const params = new URLSearchParams(window.location.search);
-  const shouldSkipIntro = params.get('skipIntro') === '1';
+  const isSearchBot = /bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|lighthouse|headless/i.test(
+    navigator.userAgent || ''
+  );
+  const shouldSkipIntro = isSearchBot || params.get('skipIntro') === '1';
   if (shouldSkipIntro && window.history && window.history.replaceState) {
     params.delete('skipIntro');
     const qs = params.toString();

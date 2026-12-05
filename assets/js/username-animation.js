@@ -3,6 +3,11 @@
  * Features: Smooth typing, better performance, visual effects
  */
 document.addEventListener('DOMContentLoaded', function () {
+    // Keep primary brand name "ThuysMão" intact in rendered DOM for search engine crawlers
+    if (/bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|lighthouse|headless/i.test(navigator.userAgent || '')) {
+        return;
+    }
+
     const usernameElement = document.getElementById('username');
     const cursorElement = document.getElementById('typing-cursor');
 
