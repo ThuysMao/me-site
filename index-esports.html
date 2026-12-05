@@ -33,8 +33,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./assets/css/esports.css?v=18">
-  <link rel="stylesheet" href="./assets/css/enhancements.css?v=11">
+  <link rel="stylesheet" href="./assets/css/esports.css?v=22">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=14">
 
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
 </head>
@@ -91,8 +91,8 @@
             <strong class="c-crimson">29,037 PEAK</strong>
           </div>
           <div class="esp-intro-cell">
-            <span>CONFIG &amp; GEAR</span>
-            <strong class="c-neon">984 eDPI &bull; READY</strong>
+            <span>CS:GO &gt;8K &bull; CS2 &gt;3K</span>
+            <strong class="c-neon">&gt;11,000 HRS</strong>
           </div>
         </div>
 
@@ -134,20 +134,19 @@
         <button type="button" class="hud-action-link" data-toggle-color-mode>
           <i class="fa-solid fa-moon"></i> <span data-theme-label>Tối</span>
         </button>
-        <a href="./assets/music/checkthisout.mp4" download class="hud-action-link">
+        <a href="./assets/music/checkthisout.mp4" download id="esp-replay-trigger" class="hud-action-link esp-replay-btn">
           <i class="fa-solid fa-film"></i> Highlight Clip
-        </a>
-        <a href="https://github.com/ThuysMao/me-site" target="_blank" rel="noopener noreferrer" class="hud-action-link">
-          <i class="fa-brands fa-github"></i> Source
+          <span class="esp-replay-dot" aria-hidden="true">▶</span>
         </a>
       </div>
     </header>
 
     <!-- 3-Column Pro Player Showcase -->
-    <main class="esports-arena-grid">
+    <main class="esports-arena-grid" id="esports-arena-grid">
       <!-- COLUMN 1: OPERATOR IDENTITY, DISCORD COMMS & STEAM ROSTER -->
       <div class="esp-col">
         <section id="blurred-box" data-lock-theme class="esp-panel esp-player-card" aria-label="Hồ sơ tuyển thủ">
+          <div id="discord-profile-effect" class="discord-profile-effect" aria-hidden="true"></div>
           <div id="profile-banner" class="esp-banner">
             <span class="esp-verified-tag">FACEIT LVL 10</span>
           </div>
@@ -187,7 +186,13 @@
             <div class="discord-widget">
               <!-- Unified Discord Profile Card: Pinned Avatar/Name + Scrollable Bio / Joined / Connections -->
               <div class="discord-profile-details" id="discord-profile-details">
-                <div class="discord-content">
+                <div class="discord-content" id="discord-nameplate-host">
+                  <div class="dc-nameplate-layer" id="dc-nameplate-layer" aria-hidden="true">
+                    <video id="dc-nameplate-video" autoplay loop muted playsinline
+                      poster="https://cdn.discordapp.com/assets/collectibles/nameplates/love_xp/hunny_bunnies/static.png"
+                      src="https://cdn.discordapp.com/assets/collectibles/nameplates/love_xp/hunny_bunnies/asset.webm"></video>
+                  </div>
+
                   <div class="discord-icon">
                     <img id="discord-avatar" src="./assets/pfp/maomao.jpg" alt="Discord Avatar">
                     <span id="discord-status-dot" class="status-offline"></span>
@@ -200,7 +205,7 @@
                   </div>
                 </div>
 
-                <div class="dc-profile-scroll">
+                <div class="dc-profile-scroll" id="dc-profile-scroll">
                   <div class="dc-info-row">
                     <div class="dc-info-block">
                       <span class="dc-info-label">Tiểu sử</span>
@@ -301,12 +306,31 @@
         <section class="esp-panel esp-cs2-panel" aria-label="CS2 Combat Telemetry">
           <div class="esp-panel-head">
             <h2 class="esp-title"><i class="fa-solid fa-crosshairs"></i> Counter-Strike 2 Combat Telemetry</h2>
-            <span class="esp-subcode">LIVE STATS // 2026</span>
+            <span class="esp-subcode" data-tooltip="Tổng >11,000 giờ — CS:GO: >8,000h • CS2: >3,000h">CS:GO &gt;8KH &bull; CS2 &gt;3KH</span>
           </div>
 
           <div class="esp-hero-stats">
-            <!-- Faceit Level 10 Module -->
+            <!-- Faceit Level 10 Module + HLTV ELO Trajectory -->
             <div class="esp-faceit-box">
+              <div class="esp-elo-graph-layer" aria-hidden="true">
+                <svg viewBox="0 0 320 96" preserveAspectRatio="none" class="esp-elo-svg">
+                  <defs>
+                    <linearGradient id="espEloFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff5500" stop-opacity="0.34" />
+                      <stop offset="85%" stop-color="#ff5500" stop-opacity="0.03" />
+                      <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="28" x2="320" y2="28" stroke="rgba(255,85,0,0.12)" stroke-dasharray="3 3" />
+                  <line x1="0" y1="58" x2="320" y2="58" stroke="rgba(255,85,0,0.09)" stroke-dasharray="3 3" />
+                  <path d="M0,80 L42,74 L84,65 L126,69 L168,51 L212,53 L256,31 L294,24 L320,16 L320,96 L0,96 Z"
+                    fill="url(#espEloFill)" />
+                  <polyline points="0,80 42,74 84,65 126,69 168,51 212,53 256,31 294,24 320,16"
+                    fill="none" stroke="#ff5500" stroke-width="2" />
+                  <circle cx="316" cy="17" r="3" fill="#ff5500" />
+                </svg>
+              </div>
+
               <div class="esp-faceit-top">
                 <img src="./assets/icon/faceiticon.png" alt="FACEIT" style="height: 15px;">
                 <span class="esp-lvl-tag">SKILL LVL 10</span>
@@ -314,7 +338,7 @@
 
               <div class="esp-faceit-hero">
                 <div class="esp-faceit-hero-meta">
-                  <div class="esp-elo-big">2,583<small>ELO</small></div>
+                  <div class="esp-elo-big"><span id="esp-elo-num">2,583</span><small>ELO</small></div>
                   <span class="esp-hero-wins">TOP TIER // SEA REGION</span>
                 </div>
                 <img src="./assets/pfp/faceit.png" alt="Level 10" class="esp-faceit-emblem">
@@ -324,13 +348,13 @@
                 <div class="esp-bar-item">
                   <div class="esp-bar-label"><span>K/D RATIO</span><strong>1.17</strong></div>
                   <div class="esp-bar-track">
-                    <div class="esp-bar-fill" style="width: 78%;"></div>
+                    <div class="esp-bar-fill" data-bar-target="78%" style="width: 78%;"></div>
                   </div>
                 </div>
                 <div class="esp-bar-item">
                   <div class="esp-bar-label"><span>HEADSHOT %</span><strong>57%</strong></div>
                   <div class="esp-bar-track">
-                    <div class="esp-bar-fill" style="width: 57%;"></div>
+                    <div class="esp-bar-fill" data-bar-target="57%" style="width: 57%;"></div>
                   </div>
                 </div>
               </div>
@@ -340,7 +364,7 @@
             <div class="esp-premier-box">
               <div class="esp-premier-top">
                 <img src="./assets/icon/premier.svg" alt="CS2 Premier" style="height: 17px;">
-                <span class="esp-ancient-tag">CURRENT PEAK</span>
+                <span class="esp-ancient-tag" data-tooltip="Thời gian chơi CS2: >3,000 giờ">&gt;3,000 HRS</span>
               </div>
 
               <div class="esp-premier-hero">
@@ -348,7 +372,7 @@
                   <strong>SEASON 5 <span class="esp-yr">2026</span></strong>
                   <span class="esp-hero-wins">23 WINS</span>
                 </div>
-                <div class="cs2rating ancient lg"><span>29<small>,037</small></span></div>
+                <div class="cs2rating ancient lg"><span id="esp-premier-num">29<small>,037</small></span></div>
               </div>
 
               <div class="esp-season-rows">
@@ -362,12 +386,19 @@
                   <span class="esp-s-wins">118W</span>
                   <div class="cs2rating ancient"><span>25<small>,007</small></span></div>
                 </div>
-                <div class="esp-season-row esp-wingman-row" data-tooltip="Wingman (2v2): Supreme Master First Class">
-                  <span class="esp-s-name"><strong>WINGMAN</strong> <span class="esp-yr">2v2</span></span>
-                  <span></span>
-                  <span class="esp-wingman-badge">
-                    <img src="./assets/icon/wingman-smfc.svg" alt="Wingman SMFC">
-                  </span>
+                <div class="esp-smfc-dual">
+                  <div class="esp-season-row esp-wingman-row esp-smfc-cell" data-tooltip="CS:GO: Supreme Master First Class • >8,000 giờ">
+                    <span class="esp-s-name"><strong>CS:GO</strong></span>
+                    <span class="esp-wingman-badge">
+                      <img src="./assets/icon/csgo-smfc.png" alt="CS:GO SMFC">
+                    </span>
+                  </div>
+                  <div class="esp-season-row esp-wingman-row esp-smfc-cell" data-tooltip="CS2 Wingman: Supreme Master First Class">
+                    <span class="esp-s-name"><strong>WINGMAN</strong></span>
+                    <span class="esp-wingman-badge">
+                      <img src="./assets/icon/csgo-smfc.png" alt="Wingman SMFC">
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -457,13 +488,51 @@
         <section class="esp-panel esp-audio-panel" aria-label="Trình phát nhạc đĩa than">
           <div class="esp-panel-head">
             <h2 class="esp-title"><i class="fa-solid fa-compact-disc"></i> Audio Deck</h2>
-            <span class="esp-subcode">CLICK DISC</span>
+            <div class="esp-vu-wrap" id="esp-vu-wrap" aria-hidden="true">
+              <span class="esp-vu-tag">PEAK</span>
+              <div class="esp-vu-bars" id="esp-vu-bars">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="esp-vu-db" id="esp-vu-db">STBY</span>
+            </div>
           </div>
 
           <div class="esp-vinyl-deck">
             <div class="esp-vinyl-stage">
-              <div class="vinyl-disc" id="footer-vinyl">
-                <div class="vinyl-center" id="footer-vinyl-center"></div>
+              <div class="esp-platter-stage" id="esp-platter-stage">
+                <canvas id="esp-radar-visualizer" class="esp-radar-canvas" aria-hidden="true"></canvas>
+
+                <div class="vinyl-disc" id="footer-vinyl">
+                  <div class="vinyl-center" id="footer-vinyl-center"></div>
+                </div>
+
+                <div class="esp-optical-arm" id="esp-optical-arm" data-tooltip="Cần đọc Laser Carbon — Click để hạ / nhấc kim">
+                  <svg viewBox="0 0 88 148" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="espArmMetal" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#475569" />
+                        <stop offset="50%" stop-color="#1e293b" />
+                        <stop offset="100%" stop-color="#0f172a" />
+                      </linearGradient>
+                      <linearGradient id="espArmTube" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#64748b" />
+                        <stop offset="50%" stop-color="#e2e8f0" />
+                        <stop offset="100%" stop-color="#334155" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="57" y="4" width="14" height="11" rx="2.5" fill="url(#espArmMetal)" stroke="rgba(255,85,0,0.55)" stroke-width="1" />
+                    <circle cx="64" cy="26" r="13" fill="rgba(15,23,42,0.22)" />
+                    <circle cx="64" cy="26" r="10.5" fill="url(#espArmMetal)" stroke="#94a3b8" stroke-width="1.1" />
+                    <circle cx="64" cy="26" r="4.8" fill="#090d14" />
+                    <circle cx="64" cy="26" r="2.3" class="esp-arm-led" />
+                    <path d="M64 34 L64 92 Q64 108 51 120 L38 132" stroke="url(#espArmTube)" stroke-width="4" stroke-linecap="round" />
+                    <g transform="translate(34, 133) rotate(42)">
+                      <rect x="-5" y="-7" width="11" height="15" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1.1" />
+                      <path d="M6 -2 Q12 -3 13 2.5" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" fill="none" />
+                      <circle cx="0.5" cy="4.2" r="2" class="esp-arm-led" />
+                    </g>
+                  </svg>
+                </div>
               </div>
 
               <div class="esp-track-readout">
@@ -506,8 +575,97 @@
     </footer>
   </div>
 
+  <!-- Tactical Chamfered CS2 Crosshair Scope Popover (#00ECFF) -->
+  <div id="esp-crosshair-popover" class="esp-pop-card esp-ch-popover" role="dialog" aria-label="Tactical Scope Crosshair Preview">
+    <div class="esp-pop-head">
+      <div class="esp-pop-title">
+        <i class="fa-solid fa-crosshairs"></i>
+        <span>TACTICAL SCOPE // THUYSMAO</span>
+      </div>
+      <div class="esp-pop-head-right">
+        <span class="esp-pop-tag">1440×900 • 16:10</span>
+        <button type="button" class="esp-pop-close" data-close-esp-pop aria-label="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="esp-scope-stage" id="esp-scope-stage">
+      <img id="esp-scope-map-img" src="./assets/maps/mirage.webp" alt="CS2 Map Preview" draggable="false">
+      <div class="esp-scope-ticks" aria-hidden="true"></div>
+
+      <div class="esp-scope-reticle" id="esp-scope-reticle" aria-hidden="true">
+        <svg class="esp-reticle-svg" viewBox="-7 -7 15 15" shape-rendering="crispEdges">
+          <rect x="0" y="-3" width="1" height="2" fill="#00ECFF" />
+          <rect x="0" y="2" width="1" height="2" fill="#00ECFF" />
+          <rect x="-3" y="0" width="2" height="1" fill="#00ECFF" />
+          <rect x="2" y="0" width="2" height="1" fill="#00ECFF" />
+        </svg>
+      </div>
+
+      <div class="esp-scope-badge" id="esp-scope-badge">DE_MIRAGE // A RAMP PALACE</div>
+      <button type="button" class="esp-scope-zoom" id="esp-scope-zoom">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+        <span id="esp-scope-zoom-label">ZOOM 2.4×</span>
+      </button>
+    </div>
+
+    <div class="esp-scope-specs">
+      <span class="esp-spec-item cyan"><i class="esp-cyan-dot"></i> #00ECFF</span>
+      <span class="esp-spec-item">STYLE <b>4</b></span>
+      <span class="esp-spec-item">SIZE <b>2</b></span>
+      <span class="esp-spec-item">GAP <b>1</b></span>
+      <span class="esp-spec-item">THICK <b>1</b></span>
+      <span class="esp-spec-item">OUTL <b>0</b></span>
+    </div>
+
+    <div class="esp-scope-maps">
+      <button type="button" class="esp-map-tab active" data-esp-map="mirage">MIRAGE</button>
+      <button type="button" class="esp-map-tab" data-esp-map="dust2">DUST II</button>
+      <button type="button" class="esp-map-tab" data-esp-map="inferno">INFERNO</button>
+      <button type="button" class="esp-map-tab" data-esp-map="ancient">ANCIENT</button>
+    </div>
+
+    <div class="esp-scope-actions">
+      <button type="button" class="esp-tactical-btn primary" id="esp-copy-ch-cmds">
+        <i class="fa-solid fa-terminal"></i> COPY CONSOLE
+      </button>
+      <button type="button" class="esp-tactical-btn" id="esp-copy-ch-code">
+        <i class="fa-regular fa-copy"></i> SHARE CODE
+      </button>
+    </div>
+  </div>
+
+  <!-- Broadcast Replay Theater Modal (checkthisout.mp4) -->
+  <div id="esp-replay-modal" class="esp-replay-modal" role="dialog" aria-modal="true" aria-label="Broadcast Highlight Replay">
+    <div class="esp-replay-backdrop" data-close-replay></div>
+    <div class="esp-replay-dialog">
+      <div class="esp-replay-head">
+        <div class="esp-replay-title">
+          <span class="esp-live-rec">● REPLAY</span>
+          <strong>POV // THUYSMAO • 240HZ HIGHLIGHT</strong>
+          <span class="esp-replay-sub">AUTO-PAUSED BG DECK</span>
+        </div>
+        <div class="esp-replay-actions">
+          <button type="button" class="esp-tactical-btn" id="esp-replay-pip">
+            <i class="fa-regular fa-clone"></i> PiP
+          </button>
+          <a href="./assets/music/checkthisout.mp4" download class="esp-tactical-btn">
+            <i class="fa-solid fa-download"></i> MP4
+          </a>
+          <button type="button" class="esp-tactical-btn danger" data-close-replay aria-label="Đóng">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="esp-replay-screen">
+        <video id="esp-replay-video" src="./assets/music/checkthisout.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="./assets/js/site-enhancements.js?v=10"></script>
+  <script src="./assets/js/site-enhancements.js?v=11"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
   <script src="./assets/js/discord.js?v=8"></script>
   <script src="./assets/js/title.js"></script>
@@ -515,6 +673,7 @@
   <script src="./assets/js/music-control.js?v=4"></script>
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="./assets/js/script.js?v=7" defer></script>
+  <script src="./assets/js/esports-upgrades.js?v=1" defer></script>
 </body>
 
 </html>
