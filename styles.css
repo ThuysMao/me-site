@@ -1161,7 +1161,7 @@ img {
 .faceit-metrics {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 14px;
 }
 
 .csstats-main {
