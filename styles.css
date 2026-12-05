@@ -1161,7 +1161,7 @@ img {
 .faceit-metrics {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 11px;
 }
 
 .csstats-main {
@@ -1199,6 +1199,10 @@ img {
   align-items: center;
   justify-content: center;
   height: 18px;
+}
+
+.stats-card-header.premier-head-split {
+  justify-content: space-between;
 }
 
 .csstats-table {
@@ -1267,6 +1271,13 @@ img {
   font-weight: 800;
 }
 
+.legacy-smfc-group {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .wingman-strip {
   display: flex;
   align-items: center;
@@ -1275,6 +1286,11 @@ img {
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   cursor: default;
+}
+
+.legacy-smfc-group .wingman-strip {
+  margin-top: 0;
+  padding-top: 6px;
 }
 
 .wingman-label {

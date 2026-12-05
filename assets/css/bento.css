@@ -1800,6 +1800,14 @@ a.dc-conn-name:hover .dc-conn-arrow {
   font-size: 11px;
 }
 
+.bento-smfc-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .bento-wingman-card {
   margin-top: 8px;
   display: flex;
@@ -1813,12 +1821,36 @@ a.dc-conn-name:hover .dc-conn-arrow {
   flex-shrink: 0;
 }
 
+.bento-smfc-grid .bento-wingman-card {
+  margin-top: 0;
+  padding: 6px 13px;
+}
+
+.bento-smfc-grid .bento-season-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.bento-smfc-grid .bento-season-meta .yr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
 .bento-wingman-emblem {
   width: 78px;
   height: 31px;
   display: block;
   object-fit: contain;
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+}
+
+.bento-smfc-grid .bento-wingman-emblem {
+  width: 70px;
+  height: 28px;
 }
 
 /* Tile 5: Valorant Timeline */

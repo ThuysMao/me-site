@@ -59,9 +59,9 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./styles.css?v=20">
   <link rel="stylesheet" href="./assets/css/tilt-effect.css?v=3">
-  <link rel="stylesheet" href="./assets/css/enhancements.css?v=11">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=14">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
@@ -247,6 +247,10 @@
               <span class="csstats-label">HS%</span>
               <span class="csstats-value-lg">57%</span>
             </div>
+            <div class="csstats-col" data-tooltip="Tổng >11,000 giờ — CS:GO: >8,000h • CS2: >3,000h">
+              <span class="csstats-label">HRS</span>
+              <span class="csstats-value-lg">&gt;11K</span>
+            </div>
           </div>
         </div>
       </div>
@@ -254,8 +258,9 @@
       <div class="stats-split-grid">
         <!-- CS2 Premier -->
         <div class="premier">
-          <div class="stats-card-header">
+          <div class="stats-card-header premier-head-split" data-tooltip="CS2 Playtime: >3,000 giờ">
             <img src="./assets/icon/premier.svg" alt="CS2 Premier" style="height: 16px; width: auto;">
+            <span class="yr" style="font-weight: 700;">&gt;3Kh</span>
           </div>
           <div class="csstats-main">
             <div class="csstats-col" style="align-items: flex-start;">
@@ -294,9 +299,16 @@
             </tbody>
           </table>
 
-          <div class="wingman-strip" data-tooltip="Wingman: Supreme Master First Class">
-            <span class="wingman-label">WINGMAN</span>
-            <img src="./assets/icon/wingman-smfc.svg" alt="Wingman SMFC" class="wingman-icon">
+          <div class="legacy-smfc-group">
+            <div class="wingman-strip" data-tooltip="CS:GO: Supreme Master First Class • >8,000 giờ">
+              <span class="wingman-label">CS:GO</span>
+              <img src="./assets/icon/csgo-smfc.png" alt="CS:GO SMFC" class="wingman-icon">
+            </div>
+
+            <div class="wingman-strip" data-tooltip="CS2 Wingman: Supreme Master First Class">
+              <span class="wingman-label">WINGMAN</span>
+              <img src="./assets/icon/csgo-smfc.png" alt="Wingman SMFC" class="wingman-icon">
+            </div>
           </div>
         </div>
 
@@ -525,7 +537,7 @@
   </div>
 
   <!-- Core Scripts -->
-  <script src="./assets/js/site-enhancements.js?v=10"></script>
+  <script src="./assets/js/site-enhancements.js?v=11"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
   <script src="./assets/js/discord.js?v=8"></script>
   <script src="./assets/js/title.js"></script>

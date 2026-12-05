@@ -24,6 +24,9 @@
       resolution: '1440×900',
       aspectRatio: '16:10',
       refreshRate: '240Hz',
+      playtime: '>11,000 HRS',
+      csgoHours: '>8,000 HRS',
+      cs2Hours: '>3,000 HRS',
       viewmodel: 'viewmodel_offset_x 5; viewmodel_offset_y -2; viewmodel_offset_z -2; viewmodel_fov -100',
       launchOptions: '-novid -tickrate 128 -high +fps_max 0 -nojoy',
       crosshairVisual: {

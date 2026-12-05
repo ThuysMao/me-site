@@ -33,8 +33,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./assets/css/bento.css?v=26">
-  <link rel="stylesheet" href="./assets/css/enhancements.css?v=11">
+  <link rel="stylesheet" href="./assets/css/bento.css?v=29">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=14">
 
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
 </head>
@@ -131,11 +131,6 @@
           <span>Ấn vào đây đi có cái hay lắm</span>
           <span class="bento-inline-play-pill" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
         </a>
-
-        <a href="https://github.com/ThuysMao/me-site" target="_blank" rel="noopener noreferrer" class="bento-chip-link">
-          <i class="fa-brands fa-github"></i>
-          <span>Source Code</span>
-        </a>
       </div>
     </header>
 
@@ -175,7 +170,7 @@
           </p>
 
           <p class="bento-bio-line">
-            Competitive FPS Player • CS2 Faceit Level 10 &amp; Premier 29K+ • Kusuriya no Hitorigoto Enthusiast.
+            Competitive FPS Player • CS2 Faceit Level 10 &amp; Premier 29K+
           </p>
 
           <div class="bento-socials-grid">
@@ -404,7 +399,7 @@
       <section class="bento-card span-cs2" aria-label="Thống kê CS2">
         <div class="bento-card-header">
           <span class="bento-kicker"><i class="fa-solid fa-trophy"></i> Counter-Strike 2</span>
-          <span class="bento-tier-tag">LVL 10 • 29K+</span>
+          <span class="bento-tier-tag" data-tooltip="Tổng >11,000 giờ — CS:GO: >8,000h • CS2: >3,000h">CS:GO &gt;8KH • CS2 &gt;3KH</span>
         </div>
 
         <!-- Module 1: FACEIT + Ambient ELO Trajectory Sparkline -->
@@ -459,7 +454,7 @@
         <div class="bento-premier-card">
           <div class="bento-subhead">
             <img src="./assets/icon/premier.svg" alt="CS2 Premier" style="height: 15px;">
-            <span class="bento-sub-label">SEASON PEAKS</span>
+            <span class="bento-sub-label">SEASON PEAKS • &gt;3,000 HRS</span>
           </div>
 
           <div class="bento-premier-list">
@@ -492,13 +487,21 @@
           </div>
         </div>
 
-        <!-- Module 3: CS2 WINGMAN -->
-        <div class="bento-wingman-card" data-tooltip="Wingman (2v2): Supreme Master First Class">
-          <div class="bento-season-meta">
-            <strong>Wingman</strong>
-            <span class="yr">2v2 Mode</span>
+        <!-- Module 3: CS:GO & CS2 WINGMAN SMFC -->
+        <div class="bento-smfc-grid">
+          <div class="bento-wingman-card" data-tooltip="CS:GO: Supreme Master First Class • >8,000 giờ">
+            <div class="bento-season-meta">
+              <strong>CS:GO</strong>
+            </div>
+            <img src="./assets/icon/csgo-smfc.png" alt="CS:GO SMFC" class="bento-wingman-emblem">
           </div>
-          <img src="./assets/icon/wingman-smfc.svg" alt="Wingman SMFC" class="bento-wingman-emblem">
+
+          <div class="bento-wingman-card" data-tooltip="CS2 Wingman: Supreme Master First Class">
+            <div class="bento-season-meta">
+              <strong>Wingman</strong>
+            </div>
+            <img src="./assets/icon/csgo-smfc.png" alt="Wingman SMFC" class="bento-wingman-emblem">
+          </div>
         </div>
       </section>
 
@@ -674,7 +677,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="./assets/js/site-enhancements.js?v=10"></script>
+  <script src="./assets/js/site-enhancements.js?v=11"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
   <script src="./assets/js/discord.js?v=8"></script>
   <script src="./assets/js/title.js"></script>
