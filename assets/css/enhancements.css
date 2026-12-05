@@ -547,7 +547,7 @@ body.light-mode img[src*="faceiticon.png"] {
   filter: brightness(0.12);
 }
 
-/* Keep CS2 Ancient Rating badge 100% identical in color & chevrons across both Dark and Light themes */
+/* Keep CS2 Ancient Rating badge crisp across Dark & Light themes while keeping left bar slit transparent */
 .cs2rating {
   background: none !important;
   color: #f05252 !important;
@@ -560,7 +560,8 @@ body.light-mode img[src*="faceiticon.png"] {
   position: absolute;
   inset: 0;
   background: #141013;
-  clip-path: polygon(8.5% 1.6%, 98.6% 1.6%, 92.4% 98.4%, 2.3% 98.4%);
+  /* Fill ONLY the main rating plate to the right of the 2nd bar, leaving the left bar slit open */
+  clip-path: polygon(18.0% 1.8%, 98.6% 1.8%, 92.4% 98.2%, 11.6% 98.2%);
   z-index: -2;
   pointer-events: none;
 }
@@ -572,6 +573,33 @@ body.light-mode img[src*="faceiticon.png"] {
   background: url('../pfp/rating.png') no-repeat center / 100% 100%;
   z-index: -1;
   pointer-events: none;
+}
+
+body.light-mode .cs2rating {
+  color: #c81e1e !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82) !important;
+  /* Punch crisp transparent cutouts for the outer bar slit + all 4 inner chevron slits (exact -11px/56px slope) */
+  --cs2-light-slits-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 178 64' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M0 0H178V64H0Z M20.3 0L24.7 0L13.2 64L8.8 64Z M33.2 3.8L35.6 3.8L24.6 60.2L22.2 60.2Z M41.8 3.8L44.8 3.8L33.8 60.2L30.8 60.2Z M53.5 3.8L56.2 3.8L45.2 60.2L42.5 60.2Z M71.6 3.8L74.3 3.8L63.3 60.2L60.6 60.2Z'/%3E%3C/svg%3E");
+}
+
+body.light-mode .cs2rating::before {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+body.light-mode .cs2rating::after {
+  background:
+    url('../pfp/rating.png') no-repeat center / 100% 100%,
+    url('../pfp/rating.png') no-repeat center / 100% 100%;
+}
+
+body.light-mode .cs2rating::before,
+body.light-mode .cs2rating::after {
+  -webkit-mask-image: var(--cs2-light-slits-mask);
+  mask-image: var(--cs2-light-slits-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 /* Light Mode Floating Switcher */
