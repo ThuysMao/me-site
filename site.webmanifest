@@ -1,0 +1,22 @@
+{
+  "name": "ThuysMao (ThuysMão) — Trang Cá Nhân Chính Thức",
+  "short_name": "ThuysMao",
+  "description": "Website chính thức của ThuysMao — CS2 Faceit Level 10 (2,583 ELO), Premier 29,037, >11,000h CS:GO & CS2 & Live Discord.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#f1f5f9",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./assets/favico/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/favico/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -4,50 +4,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 50/50 Default Entry Router (Bento vs Esports) — OG Version chỉ mở khi chọn ở thanh dưới (?view=og) -->
+  <meta name="google-site-verification" content="Lw3EK991GbAa_qGtQwAMvyuCRlZXChUlxRAu6WFabx8" />
+  <!-- 50/50 Default Entry Router for Human Visitors (Giữ nguyên URL gốc cho Googlebot & Social Crawlers để SEO #1) -->
   <script>
     (function () {
+      var ua = navigator.userAgent || '';
+      var isBot = /bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|facebookexternalhit|discordbot|twitterbot|linkedinbot|whatsapp|telegrambot|lighthouse|headless/i.test(ua);
       var params = new URLSearchParams(window.location.search);
-      if (params.get('view') !== 'og') {
+      if (!isBot && params.get('view') !== 'og') {
         var target = Math.random() < 0.5 ? './index-bento.html' : './index-esports.html';
         window.location.replace(target + window.location.search);
       }
     })();
   </script>
   <meta name="theme-color" content="#09090b">
-  <title>THUYSMAO</title>
+  <title>ThuysMao (ThuysMão) — Trang Cá Nhân Chính Thức | CS2 Faceit Level 10</title>
   <meta name="description"
-    content="Không gian cá nhân của ThuysMao — CS2 Faceit Level 10 (2583 ELO), Premier 29K+, Valorant Immortal 3, trạng thái Discord thời gian thực và cấu hình thi đấu.">
-  <meta name="keywords" content="thuysmao, portfolio, Discord, Steam, Faceit, CS2, Premier, Valorant, Maomao">
-  <meta name="robots" content="index, follow">
+    content="Website chính thức của ThuysMao (ThuysMão / niang1_) — Tuyển thủ CS2 Faceit Level 10 (2,583 ELO), CS2 Premier 29,037, >11,000 giờ chơi CS:GO & CS2, Valorant Immortal 3, hồ sơ Discord trực tiếp & cấu hình thi đấu.">
+  <meta name="keywords" content="ThuysMao, thuysmao, ThuysMão, niang1_, NTMG, thuysmao cs2, thuysmao portfolio, Faceit Level 10, CS2 Premier">
+  <meta name="author" content="ThuysMao">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://thuysmao.com/" />
-  <meta name="google-site-verification" content="Lw3EK991GbAa_qGtQwAMvyuCRlZXChUlxRAu6WFabx8" />
+  <link rel="manifest" href="./site.webmanifest" />
 
-  <!-- DevTools Protection (chỉ kích hoạt trên domain thật để thuận tiện test localhost) -->
+  <!-- Schema.org Knowledge Graph: WebSite + ProfilePage + Person (Entity Home for ThuysMao) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://thuysmao.com/#website",
+        "url": "https://thuysmao.com/",
+        "name": "ThuysMao",
+        "alternateName": ["THUYSMAO", "ThuysMão", "thuysmao.com"],
+        "inLanguage": "vi-VN",
+        "publisher": { "@id": "https://thuysmao.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://thuysmao.com/#profilepage",
+        "url": "https://thuysmao.com/",
+        "name": "ThuysMao (ThuysMão) — Trang Cá Nhân Chính Thức",
+        "isPartOf": { "@id": "https://thuysmao.com/#website" },
+        "mainEntity": { "@id": "https://thuysmao.com/#person" },
+        "dateModified": "2026-12-05T11:20:00+07:00"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://thuysmao.com/#person",
+        "name": "ThuysMao",
+        "alternateName": ["ThuysMão", "thuysmao", "niang1_", "Maomao", "NTMG ThuysMao"],
+        "identifier": "thuysmao",
+        "url": "https://thuysmao.com/",
+        "image": "https://thuysmao.com/assets/pfp/maomao.jpg",
+        "description": "ThuysMao (ThuysMão) — Counter-Strike 2 AWPer/Rifler tại Việt Nam, FACEIT Skill Level 10 (2,583 ELO), CS2 Premier 29,037, hơn 11,000 giờ chơi CS:GO & CS2, Valorant Immortal 3.",
+        "nationality": {
+          "@type": "Country",
+          "name": "Vietnam"
+        },
+        "knowsAbout": ["Counter-Strike 2", "CS:GO", "FACEIT", "Valorant", "Esports"],
+        "sameAs": [
+          "https://github.com/ThuysMao",
+          "https://steamcommunity.com/profiles/76561199881574505",
+          "https://steamcommunity.com/profiles/76561198755713182",
+          "https://steamcommunity.com/profiles/76561198274802591",
+          "https://steamcommunity.com/profiles/76561198395580053",
+          "https://discord.com/users/985537688159522847"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- DevTools Protection (bỏ qua localhost & tất cả trình thu thập dữ liệu tìm kiếm) -->
   <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
   <script>
-    if (window.DisableDevtool && !['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+    if (
+      window.DisableDevtool &&
+      !['localhost', '127.0.0.1', ''].includes(location.hostname) &&
+      !/bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|facebook|discord|twitter|linkedin|lighthouse|headless/i.test(navigator.userAgent || '')
+    ) {
       window.DisableDevtool();
     }
   </script>
 
   <!-- Open Graph / Discord Embed -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="vi_VN" />
   <meta property="og:url" content="https://thuysmao.com/" />
-  <meta property="og:site_name" content="THUYSMAO" />
-  <meta property="og:title" content="THUYSMAO" />
+  <meta property="og:site_name" content="ThuysMao" />
+  <meta property="og:title" content="ThuysMao (ThuysMão) — Trang Cá Nhân Chính Thức" />
   <meta property="og:description"
-    content="Explore the personal dashboard, CS2 Faceit Level 10 telemetry, and live Discord status of ThuysMao." />
+    content="Website chính thức của ThuysMao — CS2 Faceit Level 10 (2,583 ELO), Premier 29,037, >11,000h CS:GO & CS2, trạng thái Discord thời gian thực." />
   <meta property="og:image" content="https://thuysmao.com/assets/favico/overview.png" />
   <meta property="og:image:secure_url" content="https://thuysmao.com/assets/favico/overview.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1672" />
   <meta property="og:image:height" content="941" />
-  <meta property="og:image:alt" content="THUYSMAO" />
+  <meta property="og:image:alt" content="ThuysMao — Official Personal Website" />
+  <meta property="profile:username" content="thuysmao" />
 
   <!-- Twitter / Discord Large Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="THUYSMAO" />
+  <meta name="twitter:title" content="ThuysMao (ThuysMão) — Trang Cá Nhân Chính Thức" />
+  <meta name="twitter:description"
+    content="Website chính thức của ThuysMao — CS2 Faceit Level 10 (2,583 ELO), Premier 29,037, >11,000h CS:GO & CS2." />
   <meta name="twitter:image" content="https://thuysmao.com/assets/favico/overview.png" />
 
   <!-- Fonts -->
@@ -62,10 +124,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="./styles.css?v=20">
   <link rel="stylesheet" href="./assets/css/tilt-effect.css?v=3">
-  <link rel="stylesheet" href="./assets/css/enhancements.css?v=14">
+  <link rel="stylesheet" href="./assets/css/enhancements.css?v=15">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
+  <link rel="apple-touch-icon" href="./assets/favico/icon.png">
 </head>
 
 <body>
@@ -91,9 +154,6 @@
       <div class="shinkai-hint"><i class="fa-regular fa-hand-pointer"></i> Nhấn Space hoặc Click để vào</div>
     </div>
   </div>
-
-  <!-- SEO Main Heading -->
-  <h1 style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">ThuysMao Portfolio</h1>
 
   <!-- Ambient Top Hairline & Background Layers -->
   <div id="rainbow"></div>
@@ -152,9 +212,9 @@
       </div>
 
       <div class="profile-identity-row">
-        <p id="username-container">
-          <span id="username">ThuysMão</span><span id="typing-cursor">|</span>
-        </p>
+        <h1 id="username-container">
+          <span id="username">ThuysMão</span><span id="typing-cursor" aria-hidden="true">|</span><span class="sr-only"> (ThuysMao — thuysmao.com)</span>
+        </h1>
       </div>
 
       <div class="profile-card-body">
@@ -541,12 +601,12 @@
   <script src="./assets/js/site-enhancements.js?v=12"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
   <script src="./assets/js/discord.js?v=8"></script>
-  <script src="./assets/js/title.js"></script>
-  <script src="./assets/js/username-animation.js"></script>
+  <script src="./assets/js/title.js?v=2"></script>
+  <script src="./assets/js/username-animation.js?v=2"></script>
   <script src="./assets/js/music-control.js?v=4"></script>
   <script src="./assets/js/tilt-effect.js?v=2"></script>
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="./assets/js/script.js?v=7" defer></script>
+  <script src="./assets/js/script.js?v=8" defer></script>
 </body>
 
 </html>
