@@ -8,12 +8,29 @@
   <script>
     if (localStorage.getItem('tm-theme-bento') === 'dark') {
       document.documentElement.classList.remove('light-mode');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#09090b');
     }
   </script>
   <title>THUYSMAO — Bento Dashboard</title>
   <meta name="description"
-    content="ThuysMao Bento Dashboard — Trạng thái Discord thời gian thực, CS2 Faceit Level 10, Valorant Immortal 3, Cấu hình CS2 & Gaming Gear.">
+    content="ThuysMao Bento Dashboard — Trạng thái Discord thời gian thực, CS2 Faceit Level 10 (2,583 ELO), Premier 29K+, >11,000h CS:GO/CS2, Valorant Immortal 3 & Gaming Gear.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thuysmao.com/index-bento.html" />
+
+  <!-- Open Graph / Discord Embed -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thuysmao.com/index-bento.html" />
+  <meta property="og:site_name" content="THUYSMAO" />
+  <meta property="og:title" content="THUYSMAO — Bento Dashboard" />
+  <meta property="og:description"
+    content="Personal Bento Dashboard — CS2 Faceit Level 10 (2,583 ELO), Premier 29K+, >11,000h Playtime & Live Discord Presence." />
+  <meta property="og:image" content="https://thuysmao.com/assets/favico/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THUYSMAO — Bento Dashboard" />
+  <meta name="twitter:description"
+    content="Personal Bento Dashboard — CS2 Faceit Level 10 (2,583 ELO), Premier 29K+, >11,000h Playtime & Live Discord Presence." />
+  <meta name="twitter:image" content="https://thuysmao.com/assets/favico/overview.png" />
 
   <!-- DevTools Protection (chỉ bật trên domain thật) -->
   <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
@@ -26,14 +43,13 @@
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=MedievalSharp&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./assets/css/bento.css?v=29">
+  <link rel="stylesheet" href="./assets/css/bento.css?v=30">
   <link rel="stylesheet" href="./assets/css/enhancements.css?v=14">
 
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
@@ -677,15 +693,14 @@
   </div>
 
   <!-- Scripts -->
-  <script src="./assets/js/site-enhancements.js?v=11"></script>
+  <script src="./assets/js/site-enhancements.js?v=12"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
   <script src="./assets/js/discord.js?v=8"></script>
   <script src="./assets/js/title.js"></script>
   <script src="./assets/js/username-animation.js"></script>
   <script src="./assets/js/music-control.js?v=4"></script>
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="./assets/js/script.js?v=7" defer></script>
-  <script src="./assets/js/bento-upgrades.js?v=1" defer></script>
+  <script src="./assets/js/bento-upgrades.js?v=2" defer></script>
 </body>
 
 </html>

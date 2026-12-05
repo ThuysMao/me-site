@@ -294,7 +294,7 @@
       if (!radarCanvas || !vinylEl) return;
       const localPlaying = Boolean(audio && !audio.paused);
       const spotifyPlaying = Boolean(window.footerMusicState?.spotifyActive);
-      const active = localPlaying || spotifyPlaying;
+      const active = (localPlaying || spotifyPlaying) && !document.hidden;
 
       const ctx = radarCanvas.getContext('2d');
       const w = radarCanvas.width;
@@ -540,6 +540,26 @@
       if (e.key === 'Escape') {
         closeReplayModal();
         closeScopePopover();
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (chPopover?.classList.contains('open')) {
+          positionFloatingCard(chPopover, document.querySelector('.esp-config-panel .tm-copy-row'));
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      const npVid = document.getElementById('dc-nameplate-video');
+      if (document.hidden) {
+        npVid?.pause();
+      } else {
+        npVid?.play().catch(() => {});
+        ensureRadarLoop();
       }
     });
 

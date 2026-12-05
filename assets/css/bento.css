@@ -2456,10 +2456,6 @@ body.light-mode .bento-wingman-card {
   border-color: rgba(217, 119, 6, 0.28);
 }
 
-body.light-mode .bento-wingman-tag {
-  color: #b45309;
-}
-
 body.light-mode .bento-val-row {
   background: rgba(15, 23, 42, 0.035);
   border-color: rgba(15, 23, 42, 0.07);
@@ -3440,6 +3436,31 @@ body.light-mode .cs2-pop-copy-btn.primary:hover {
 .vinyl-platter-stage .vinyl-disc {
   position: relative;
   z-index: 1;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.52),
+    inset 0 0 14px rgba(0, 0, 0, 0.82);
+}
+
+.vinyl-platter-stage .vinyl-disc.playing {
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.56),
+    inset 0 0 14px rgba(0, 0, 0, 0.82);
+}
+
+body.light-mode .vinyl-platter-stage .vinyl-disc {
+  border-color: rgba(15, 23, 42, 0.22);
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.18),
+    inset 0 0 14px rgba(0, 0, 0, 0.82);
+}
+
+body.light-mode .vinyl-platter-stage .vinyl-disc.playing {
+  border-color: rgba(2, 132, 199, 0.5);
+  box-shadow:
+    0 8px 22px rgba(15, 23, 42, 0.2),
+    inset 0 0 14px rgba(0, 0, 0, 0.82);
 }
 
 .vinyl-tonearm {

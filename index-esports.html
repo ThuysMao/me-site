@@ -8,12 +8,29 @@
   <script>
     if (localStorage.getItem('tm-theme-esports') === 'dark') {
       document.documentElement.classList.remove('light-mode');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#09090b');
     }
   </script>
   <title>THUYSMAO — Esports Telemetry HUD</title>
   <meta name="description"
-    content="ThuysMao Pro Esports Telemetry — CS2 Faceit Level 10 (2583 ELO), Premier 29,037, Valorant Immortal 3, Crosshair & Pro Gear.">
+    content="ThuysMao Pro Esports Telemetry — CS2 Faceit Level 10 (2,583 ELO), Premier 29,037, >11,000h CS:GO/CS2, Valorant Immortal 3, Crosshair & Pro Gear.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thuysmao.com/index-esports.html" />
+
+  <!-- Open Graph / Discord Embed -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thuysmao.com/index-esports.html" />
+  <meta property="og:site_name" content="THUYSMAO" />
+  <meta property="og:title" content="THUYSMAO — Esports Telemetry HUD" />
+  <meta property="og:description"
+    content="Pro Esports Telemetry HUD — CS2 Faceit Level 10 (2,583 ELO), Premier 29,037, >11,000h Playtime, Tactical Crosshair & Hardware Loadout." />
+  <meta property="og:image" content="https://thuysmao.com/assets/favico/overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THUYSMAO — Esports Telemetry HUD" />
+  <meta name="twitter:description"
+    content="Pro Esports Telemetry HUD — CS2 Faceit Level 10 (2,583 ELO), Premier 29,037, >11,000h Playtime, Tactical Crosshair & Hardware Loadout." />
+  <meta name="twitter:image" content="https://thuysmao.com/assets/favico/overview.png" />
 
   <!-- DevTools Protection (chỉ bật trên domain thật) -->
   <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
@@ -26,7 +43,6 @@
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="stylesheet">
@@ -665,15 +681,14 @@
   </div>
 
   <!-- Scripts -->
-  <script src="./assets/js/site-enhancements.js?v=11"></script>
+  <script src="./assets/js/site-enhancements.js?v=12"></script>
   <script src="./assets/js/lanyard.js?v=3"></script>
   <script src="./assets/js/discord.js?v=8"></script>
   <script src="./assets/js/title.js"></script>
   <script src="./assets/js/username-animation.js"></script>
   <script src="./assets/js/music-control.js?v=4"></script>
-  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="./assets/js/script.js?v=7" defer></script>
-  <script src="./assets/js/esports-upgrades.js?v=1" defer></script>
+  <script src="./assets/js/esports-upgrades.js?v=2" defer></script>
 </body>
 
 </html>

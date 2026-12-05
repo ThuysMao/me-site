@@ -279,7 +279,7 @@
 
       const localPlaying = Boolean(audio && !audio.paused);
       const spotifyPlaying = Boolean(window.footerMusicState?.spotifyActive);
-      const active = localPlaying || spotifyPlaying;
+      const active = (localPlaying || spotifyPlaying) && !document.hidden;
 
       const ctx = visCanvas.getContext('2d');
       const w = visCanvas.width;
@@ -296,14 +296,14 @@
       const cy = h / 2;
       const discRadius = ((vinylEl.offsetWidth || 136) / 2) * dpr;
       const baseRadius = discRadius + 5 * dpr;
-      const maxBarLen = 15 * dpr;
+      const maxBarLen = 14.5 * dpr;
       const bars = 56;
       const isLight = document.body.classList.contains('light-mode');
 
       let hasLiveSignal = false;
       if (analyser && freqData && localPlaying) {
         analyser.getByteFrequencyData(freqData);
-        for (let k = 0; k < 16; k++) {
+        for (let k = 0; k < 20; k++) {
           if (freqData[k] > 3) {
             hasLiveSignal = true;
             break;
@@ -312,29 +312,36 @@
       }
 
       const t = (nowMs || performance.now()) * 0.0045;
-      const volScale = audio && localPlaying ? Math.max(0.35, Math.min(1, audio.volume * 2.2)) : 0.75;
+      const rawVol = audio && localPlaying ? Math.max(0.05, audio.volume) : 0.5;
+      const gainBoost = Math.min(2.6, 0.72 / Math.pow(rawVol, 0.58));
 
       ctx.beginPath();
       ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
       ctx.strokeStyle = isLight ? 'rgba(2, 132, 199, 0.18)' : 'rgba(56, 189, 248, 0.2)';
-      ctx.lineWidth = 1.2 * dpr;
+      ctx.lineWidth = 1.1 * dpr;
       ctx.stroke();
 
+      const quarter = bars / 4;
       for (let i = 0; i < bars; i++) {
         const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
         let energy = 0;
 
         if (hasLiveSignal) {
-          const mirrorIdx = i < bars / 2 ? i : bars - 1 - i;
-          const bin = Math.min(freqData.length - 1, Math.floor((mirrorIdx / (bars / 2)) * 34) + 1);
-          energy = (freqData[bin] / 255) * 0.95;
+          const qPos = i % quarter;
+          const symIdx = Math.floor(i / quarter) % 2 === 0 ? qPos : quarter - 1 - qPos;
+          const normPos = symIdx / Math.max(1, quarter - 1);
+          const bin = Math.min(freqData.length - 1, Math.floor(normPos * 26) + 1);
+          const eqLift = 1 + normPos * 1.15;
+          const liveVal = ((freqData[bin] / 255) * gainBoost * eqLift) * 0.78;
+          const ambient = 0.1 + 0.08 * Math.sin(t * 2.2 + i * 0.42);
+          energy = Math.max(0.1, Math.min(1, liveVal * 0.85 + ambient));
         } else {
           const pulse =
             0.42 +
             0.28 * Math.sin(t * 2.1 + i * 0.35) +
             0.2 * Math.cos(t * 3.4 - i * 0.22) +
             0.1 * Math.sin(t * 5.3 + i * 0.7);
-          energy = Math.max(0.08, Math.min(1, pulse * volScale));
+          energy = Math.max(0.1, Math.min(1, pulse * 0.88));
         }
 
         const len = Math.max(2.2 * dpr, energy * maxBarLen);
@@ -509,6 +516,26 @@
       if (e.key === 'Escape') {
         closeHighlightModal();
         closeCrosshairPopover();
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (chPopover?.classList.contains('open')) {
+          positionCrosshairPopover(document.querySelector('.span-config .tm-copy-row'));
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      const npVid = document.getElementById('dc-nameplate-video');
+      if (document.hidden) {
+        npVid?.pause();
+      } else {
+        npVid?.play().catch(() => {});
+        ensureVisualizerLoop();
       }
     });
 
