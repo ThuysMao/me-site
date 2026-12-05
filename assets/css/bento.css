@@ -1176,16 +1176,16 @@ img {
 }
 
 .bento-idle-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 28%, rgba(56, 189, 248, 0.16), rgba(255, 255, 255, 0.04) 76%);
+  border: 1px solid rgba(147, 197, 253, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #93c5fd;
-  font-size: 13px;
+  font-size: 13.5px;
   flex-shrink: 0;
 }
 
@@ -1193,16 +1193,53 @@ img {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  min-width: 0;
+  flex: 1;
 }
 
 .bento-idle-text strong {
   font-size: 12.5px;
   color: #f8fafc;
+  line-height: 1.2;
 }
 
 .bento-idle-text span {
   font-size: 11px;
   color: var(--bento-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bento-idle-pill {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+.bento-idle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  animation: bentoIdlePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bentoIdlePulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 /* Unified Discord Profile Card (Pinned Avatar/Name + Scrollable Tiểu sử • Gia Nhập Từ • Kết Nối) */
@@ -2263,13 +2300,19 @@ body.light-mode #discord-small-art {
 }
 
 body.light-mode .bento-idle-icon {
-  background: rgba(2, 132, 199, 0.09);
-  border-color: rgba(2, 132, 199, 0.18);
+  background: radial-gradient(circle at 30% 28%, rgba(2, 132, 199, 0.14), rgba(241, 245, 249, 0.9) 76%);
+  border-color: rgba(2, 132, 199, 0.22);
   color: #0284c7;
 }
 
 body.light-mode .bento-idle-text strong {
   color: #0f172a;
+}
+
+body.light-mode .bento-idle-pill {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.24);
+  color: #0369a1;
 }
 
 body.light-mode #discord-activity-name {

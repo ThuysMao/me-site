@@ -1013,13 +1013,23 @@ img {
 .discord-activity {
   position: relative;
   flex: 0 0 auto;
-  background: rgba(0, 0, 0, 0.42);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 85, 0, 0.06) 0%,
+    rgba(12, 16, 23, 0.82) 52%,
+    rgba(56, 189, 248, 0.05) 100%
+  );
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 2px solid var(--esp-orange);
   padding: 7px 10px;
   display: flex;
   align-items: center;
   overflow: hidden;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.discord-activity:has(#discord-no-activity:not(.hidden)) {
+  border-left-color: rgba(56, 189, 248, 0.65);
 }
 
 .discord-activity::before {
@@ -1070,6 +1080,14 @@ img {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--esp-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.esp-act-kicker i {
+  font-size: 8.5px;
+  color: #38bdf8;
 }
 
 .esp-act-kicker.is-spotify {
@@ -1165,11 +1183,90 @@ img {
 }
 .activity-time:empty { display: none; }
 #discord-no-activity {
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+}
+
+.esp-act-badge.is-standby {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+}
+
+.esp-standby-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  animation: espStandbyPulse 2.4s ease-in-out infinite;
+}
+
+.esp-idle-emblem {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 30% 28%, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.82) 76%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 5px 0;
-  color: var(--esp-muted);
+  color: #7dd3fc;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.esp-idle-radar {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.28);
+  animation: espIdleSpin 16s linear infinite;
+  pointer-events: none;
+}
+
+.esp-idle-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.esp-idle-copy strong {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.esp-idle-copy span {
   font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  color: var(--esp-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@keyframes espStandbyPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes espIdleSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* Tactical Discord Profile Block (Pinned Avatar/Name + Scrollable Tiểu sử • Gia Nhập Từ • Kết Nối) */
@@ -1201,7 +1298,7 @@ img {
   padding-right: 4px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
@@ -1258,15 +1355,15 @@ img {
 .dc-conn-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-top: 2px;
+  gap: 6px;
+  margin-top: 3px;
 }
 
 .dc-conn-item {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 5px 7px;
+  padding: 6px 8px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
@@ -2299,8 +2396,46 @@ body.light-mode .tagText {
 }
 
 body.light-mode .discord-activity {
-  background: rgba(15, 23, 42, 0.04);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 85, 0, 0.05) 0%,
+    rgba(255, 255, 255, 0.88) 52%,
+    rgba(2, 132, 199, 0.05) 100%
+  );
   border-color: rgba(15, 23, 42, 0.09);
+  border-left: 2px solid var(--esp-orange);
+}
+
+body.light-mode .discord-activity:has(#discord-no-activity:not(.hidden)) {
+  border-left-color: #0284c7;
+}
+
+body.light-mode .esp-act-kicker i {
+  color: #0284c7;
+}
+
+body.light-mode .esp-act-badge.is-standby {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0369a1;
+}
+
+body.light-mode .esp-idle-emblem {
+  background: radial-gradient(circle at 30% 28%, rgba(2, 132, 199, 0.14), rgba(241, 245, 249, 0.92) 76%);
+  border-color: rgba(2, 132, 199, 0.24);
+  color: #0284c7;
+}
+
+body.light-mode .esp-idle-radar {
+  border-color: rgba(2, 132, 199, 0.26);
+}
+
+body.light-mode .esp-idle-copy strong {
+  color: #0f172a;
+}
+
+body.light-mode .esp-idle-copy span {
+  color: #475569;
 }
 
 body.light-mode #discord-activity-name {

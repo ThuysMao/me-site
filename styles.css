@@ -938,10 +938,79 @@ img {
 }
 
 #discord-no-activity {
+  justify-content: flex-start;
+  gap: 11px;
+}
+
+.og-idle-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 30% 28%, rgba(56, 189, 248, 0.18), rgba(255, 255, 255, 0.04) 76%);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  display: flex;
+  align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 12.5px;
-  font-style: italic;
+  color: #93c5fd;
+  font-size: 15px;
+}
+
+.og-idle-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.og-idle-text strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.og-idle-text span {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.og-idle-pill {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+.og-idle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  animation: ogIdlePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ogIdlePulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 /* Upgraded Integrated Music Player */
@@ -2048,6 +2117,26 @@ body.light-mode .activity-time {
 
 body.light-mode #discord-no-activity {
   color: #64748b;
+}
+
+body.light-mode .og-idle-icon {
+  background: radial-gradient(circle at 30% 28%, rgba(2, 132, 199, 0.14), rgba(241, 245, 249, 0.92) 76%);
+  border-color: rgba(2, 132, 199, 0.22);
+  color: #0284c7;
+}
+
+body.light-mode .og-idle-text strong {
+  color: #0f172a;
+}
+
+body.light-mode .og-idle-text span {
+  color: #64748b;
+}
+
+body.light-mode .og-idle-pill {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.24);
+  color: #0369a1;
 }
 
 body.light-mode .music-now-meta i {

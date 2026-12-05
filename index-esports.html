@@ -106,7 +106,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./assets/css/esports.css?v=22">
+  <link rel="stylesheet" href="./assets/css/esports.css?v=23">
   <link rel="stylesheet" href="./assets/css/enhancements.css?v=15">
 
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
@@ -334,7 +334,22 @@
                     </div>
                   </div>
                 </div>
-                <div id="discord-no-activity">[ STANDBY // NO ACTIVE GAME ]</div>
+                <div id="discord-no-activity" class="esp-idle-state">
+                  <div class="esp-act-top">
+                    <span class="esp-act-kicker"><i class="fa-solid fa-satellite-dish"></i> PRESENCE // STANDBY</span>
+                    <span class="esp-act-badge is-standby"><span class="esp-standby-dot" aria-hidden="true"></span>IDLE</span>
+                  </div>
+                  <div class="esp-act-main">
+                    <div class="esp-idle-emblem" aria-hidden="true">
+                      <span class="esp-idle-radar"></span>
+                      <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <div class="esp-idle-copy">
+                      <strong>Currently Chilling</strong>
+                      <span>Đang không mở game hay nhạc :D</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
