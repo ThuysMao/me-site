@@ -373,9 +373,9 @@
     bar.id = 'tm-version-switcher';
     bar.setAttribute('aria-label', 'Chuyển đổi phiên bản giao diện');
     bar.innerHTML = `
-      <a href="./index-bento.html?skipIntro=1" class="tm-vs-item ${current === 'bento' ? 'active' : ''}" data-tooltip="Modern Bento Dashboard">Bento</a>
-      <a href="./index-esports.html?skipIntro=1" class="tm-vs-item ${current === 'esports' ? 'active' : ''}" data-tooltip="Pro Esports Telemetry HUD">Esports</a>
-      <a href="./index.html?view=og&skipIntro=1" class="tm-vs-item ${current === 'og' ? 'active' : ''}" data-tooltip="Phiên bản gốc (Original)">OG Version</a>
+      <a href="./index-bento.html" class="tm-vs-item ${current === 'bento' ? 'active' : ''}" data-tooltip="Modern Bento Dashboard">Bento</a>
+      <a href="./index-esports.html" class="tm-vs-item ${current === 'esports' ? 'active' : ''}" data-tooltip="Pro Esports Telemetry HUD">Esports</a>
+      <a href="./index.html?view=og" class="tm-vs-item ${current === 'og' ? 'active' : ''}" data-tooltip="Phiên bản gốc (Original)">OG Version</a>
     `;
     document.body.appendChild(bar);
 
