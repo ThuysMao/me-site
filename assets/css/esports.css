@@ -896,15 +896,15 @@ img {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4.5px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 5px 8px;
+  padding: 5px 7px;
 }
 
 .badges-container img {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   object-fit: contain;
   cursor: pointer;
   transition: transform 0.2s ease;
