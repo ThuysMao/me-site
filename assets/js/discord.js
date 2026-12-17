@@ -26,6 +26,85 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/"/g, '&quot;');
   }
 
+  const LOCAL_BADGE_MAP = {
+    premium_tenure_6_month_v2: './assets/badge/premium-tenure-6m-gold.png',
+    guild_booster_lvl1: './assets/badge/guild-booster.png',
+    streaming: './assets/badge/streaming.png',
+    game_variety: './assets/badge/game-variety.png',
+    game_time: './assets/badge/game-time.png',
+    account_age: './assets/badge/account-age.png',
+    hypesquad_house_2: './assets/badge/hypesquad-brilliance.png',
+    quest_completed: './assets/badge/quest-completed.png',
+    orb_profile_badge: './assets/badge/orb-profile-badge.png'
+  };
+
+  function getBadgeFallbackSrc(badgeId) {
+    if (!badgeId) return '';
+    if (LOCAL_BADGE_MAP[badgeId]) return LOCAL_BADGE_MAP[badgeId];
+    if (badgeId.startsWith('premium_tenure')) return LOCAL_BADGE_MAP.premium_tenure_6_month_v2;
+    if (badgeId.startsWith('guild_booster')) return LOCAL_BADGE_MAP.guild_booster_lvl1;
+    return '';
+  }
+
+  function preloadImageUrl(url) {
+    return new Promise((resolve) => {
+      if (!url) {
+        resolve(false);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+  }
+
+  async function renderDiscordBadges(badges) {
+    const containers = document.querySelectorAll('.badges-container');
+    if (!containers.length || !Array.isArray(badges) || badges.length === 0) return;
+
+    const validBadges = badges.filter((b) => b && (b.icon || getBadgeFallbackSrc(b.id)));
+    if (!validBadges.length) return;
+
+    const resolved = await Promise.all(
+      validBadges.map(async (b) => {
+        const cdnUrl = b.icon ? `https://cdn.discordapp.com/badge-icons/${encodeURIComponent(b.icon)}.png` : '';
+        const localFallback = getBadgeFallbackSrc(b.id);
+        const label = b.description || b.id || 'Discord Badge';
+        const cdnOk = await preloadImageUrl(cdnUrl);
+        return {
+          src: cdnOk ? cdnUrl : (localFallback || cdnUrl),
+          fallback: localFallback,
+          label
+        };
+      })
+    );
+
+    containers.forEach((container) => {
+      const frag = document.createDocumentFragment();
+      resolved.forEach((item) => {
+        if (!item.src) return;
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.label;
+        img.dataset.tooltip = item.label;
+        img.loading = 'eager';
+        img.decoding = 'async';
+        if (item.fallback && item.fallback !== item.src) {
+          img.addEventListener(
+            'error',
+            () => {
+              img.src = item.fallback;
+            },
+            { once: true }
+          );
+        }
+        frag.appendChild(img);
+      });
+      container.replaceChildren(frag);
+    });
+  }
+
   // Format Date -> "12 thg 6, 2022" (Discord Vietnamese style)
   function formatViShortDate(dateInput) {
     const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
@@ -631,6 +710,11 @@ document.addEventListener('DOMContentLoaded', () => {
           identity_guild_id: '1264970685214883950'
         }
       );
+
+      // 4.5. Live Discord Profile Badges
+      if (Array.isArray(data?.badges) && data.badges.length > 0) {
+        renderDiscordBadges(data.badges);
+      }
 
       // 5. Bio, Joined Date & Connected Accounts
       renderDiscordProfileDetails(data);
