@@ -551,10 +551,6 @@
   transition: opacity 0.38s ease, filter 0.38s ease;
 }
 
-body.light-mode #bg-wallpaper {
-  filter: brightness(1.04) contrast(0.96) saturate(1.05) !important;
-}
-
 /* Invert white FACEIT wordmark to crisp charcoal on Light Mode cards */
 body.light-mode img[src*="faceiticon.png"] {
   filter: brightness(0.12);
