@@ -50,13 +50,15 @@
       { category: 'Earbuds', name: 'HyperX Cloud Earbuds II', icon: 'fa-solid fa-headphones' }
     ],
     badges: [
-      { match: 'nitro.png', label: 'Subscriber since 2022' },
-      { match: 'f9f14cb0', label: 'Orb Profile Badge' },
-      { match: '24-months', label: 'Server Boosting (24 Months)' },
-      { match: 'completed-a-quest', label: 'Completed a Quest' },
-      { match: 'discord.png', label: 'Early Supporter' },
-      { match: 'Partner', label: 'Partnered Server Owner' },
-      { match: 'active-developer', label: 'Active Developer' }
+      { match: 'premium-tenure', label: 'Earned 4/13/26. 6 months: Gold' },
+      { match: 'guild-booster', label: 'Server boosting since 11/23/26' },
+      { match: 'streaming.png', label: 'Streaming' },
+      { match: 'game-variety.png', label: 'Game Variety' },
+      { match: 'game-time.png', label: 'Game Time' },
+      { match: 'account-age.png', label: 'Account Age' },
+      { match: 'hypesquad-brilliance', label: 'HypeSquad Brilliance' },
+      { match: 'quest-completed', label: 'Completed a Quest' },
+      { match: 'orb-profile-badge', label: 'Collected the Orb Profile Badge' }
     ]
   };
 
