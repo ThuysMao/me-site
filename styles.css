@@ -630,7 +630,7 @@ img {
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   background: rgba(10, 12, 16, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
@@ -1973,14 +1973,11 @@ body.allow-scroll .site-footer {
 
 /* ═══════════════════════════════════════════════════════════════════════
    ☀️ SHINKAI DAYLIGHT MODE (body.light-mode)
+   - Only UI cards/panels turn light; #bg-wallpaper & #video-overlay stay untouched
    ═══════════════════════════════════════════════════════════════════════ */
 body.light-mode {
-  background-color: #e2e8f0;
+  background-color: #05070a;
   color: #0f172a;
-}
-
-body.light-mode #video-overlay {
-  background: radial-gradient(circle at 50% 38%, rgba(248, 250, 252, 0.28) 0%, rgba(226, 232, 240, 0.58) 100%);
 }
 
 body.light-mode #clock-date,
