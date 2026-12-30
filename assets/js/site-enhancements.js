@@ -290,6 +290,7 @@
   // ═══════════════════════════════════════════════════════════════
   function getCurrentLayoutKey() {
     const path = window.location.pathname.toLowerCase();
+    if (path.includes('win98')) return 'win98';
     if (path.includes('bento')) return 'bento';
     if (path.includes('esports')) return 'esports';
     return 'og';
@@ -375,6 +376,7 @@
     bar.id = 'tm-version-switcher';
     bar.setAttribute('aria-label', 'Chuyển đổi phiên bản giao diện');
     bar.innerHTML = `
+      <a href="./win98.html" class="tm-vs-item ${current === 'win98' ? 'active' : ''}" data-tooltip="Win98 Retro Desktop (Mặc định)">Win98</a>
       <a href="./index-bento.html" class="tm-vs-item ${current === 'bento' ? 'active' : ''}" data-tooltip="Modern Bento Dashboard">Bento</a>
       <a href="./index-esports.html" class="tm-vs-item ${current === 'esports' ? 'active' : ''}" data-tooltip="Pro Esports Telemetry HUD">Esports</a>
       <a href="./index.html?view=og" class="tm-vs-item ${current === 'og' ? 'active' : ''}" data-tooltip="Phiên bản gốc (Original)">OG Version</a>

@@ -5,15 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="Lw3EK991GbAa_qGtQwAMvyuCRlZXChUlxRAu6WFabx8" />
-  <!-- 50/50 Default Entry Router for Human Visitors (Giữ nguyên URL gốc cho Googlebot & Social Crawlers để SEO #1) -->
+  <!-- Default Entry Router for Human Visitors -> Win98 Theme (Giữ nguyên URL gốc cho Googlebot & Social Crawlers để SEO #1) -->
   <script>
     (function () {
       var ua = navigator.userAgent || '';
       var isBot = /bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|facebookexternalhit|discordbot|twitterbot|linkedinbot|whatsapp|telegrambot|lighthouse|headless/i.test(ua);
       var params = new URLSearchParams(window.location.search);
       if (!isBot && params.get('view') !== 'og') {
-        var target = Math.random() < 0.5 ? './index-bento.html' : './index-esports.html';
-        window.location.replace(target + window.location.search);
+        window.location.replace('./win98.html' + window.location.search);
       }
     })();
   </script>
