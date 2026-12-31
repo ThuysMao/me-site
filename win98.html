@@ -38,6 +38,53 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="icon" type="image/png" href="./assets/favico/icon.png">
 
+  <!-- Anti-View-Source & DevTools Protection (bỏ qua localhost, file:// & trình thu thập dữ liệu tìm kiếm) -->
+  <script src="https://cdn.jsdelivr.net/npm/disable-devtool" disable-devtool-auto="false"></script>
+  <script>
+    (function () {
+      var isLocal = ['localhost', '127.0.0.1', ''].indexOf(location.hostname) !== -1;
+      var isBot = /bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|facebook|discord|twitter|linkedin|lighthouse|headless/i.test(navigator.userAgent || '');
+
+      // Chặn kéo ảnh ra ngoài (giống script.js)
+      document.addEventListener('dragstart', function (e) {
+        if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+      });
+
+      if (isLocal || isBot) return;
+
+      // Chặn chuột phải (giữ bubbling để Minesweeper vẫn cắm cờ bằng chuột phải)
+      document.addEventListener('contextmenu', function (e) {
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+      });
+
+      // Chặn phím tắt mở DevTools / View Source / Save Page (giữ nguyên Ctrl+C để copy config)
+      document.addEventListener('keydown', function (e) {
+        var key = (e.key || '').toLowerCase();
+        var mod = e.ctrlKey || e.metaKey;
+        var blocked =
+          e.key === 'F12' ||
+          (mod && !e.shiftKey && !e.altKey && (key === 'u' || key === 's')) ||
+          (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+          (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'u' || key === 'c'));
+        if (blocked) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      // Kích hoạt thư viện disable-devtool (đồng bộ với index.html / esports / bento)
+      if (typeof window.DisableDevtool === 'function') {
+        window.DisableDevtool({
+          disableMenu: false,
+          clearLog: true
+        });
+      }
+    })();
+  </script>
+
   <style>
     /* ═══════════════════════════════════════════════════════════════════
        WINDOWS 98 × ANIME GAMER SHRINE — Zero Scroll, Zero AI Slop
@@ -1901,6 +1948,294 @@
       opacity: 1;
     }
 
+    /* ── WINDOWS 98 BOOT & LOGON INTRO ── */
+    #win98-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      opacity: 1;
+      transition: opacity 0.24s ease;
+    }
+
+    #win98-intro.is-logon {
+      background-color: var(--desk);
+      background-image:
+        radial-gradient(var(--desk-dot) 1px, transparent 0),
+        radial-gradient(var(--desk-dot) 1px, transparent 0);
+      background-size: 4px 4px;
+      background-position: 0 0, 2px 2px;
+    }
+
+    #win98-intro.is-leaving {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #win98-intro.is-done {
+      display: none !important;
+    }
+
+    /* Stage 1: BIOS POST Boot Screen */
+    .w98-boot {
+      position: absolute;
+      inset: 0;
+      padding: clamp(20px, 5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--mono);
+      color: #C8CCC8;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px),
+        #000000;
+      cursor: pointer;
+    }
+
+    .w98-boot-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .w98-bios-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .w98-bios-logo {
+      display: grid;
+      grid-template-columns: repeat(2, 7px);
+      gap: 2px;
+    }
+
+    .w98-bios-logo i {
+      width: 7px;
+      height: 7px;
+      display: block;
+    }
+
+    .w98-boot-lines {
+      margin: 22px 0 0;
+      font-size: clamp(11.5px, 1.5vw, 13.5px);
+      line-height: 1.75;
+      color: #D4D8D4;
+      flex: 1;
+    }
+
+    .w98-boot-line {
+      opacity: 0;
+      white-space: pre-wrap;
+    }
+
+    .w98-boot-line.show {
+      opacity: 1;
+    }
+
+    .w98-boot-line.ok {
+      color: #6EE7B7;
+    }
+
+    .w98-boot-line.accent {
+      color: #FACC15;
+    }
+
+    .w98-boot-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: #D4D8D4;
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: w98Blink 0.75s steps(1) infinite;
+    }
+
+    @keyframes w98Blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .w98-boot-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .w98-boot-bar {
+      width: 100%;
+      height: 12px;
+      border: 1px solid #3F474C;
+      background: #0B1114;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .w98-boot-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28%;
+      background: linear-gradient(90deg, #000080, #1084D0, #38BDF8, #1084D0, #000080);
+      animation: w98Marquee 1.15s linear infinite;
+    }
+
+    @keyframes w98Marquee {
+      from { left: -30%; }
+      to { left: 102%; }
+    }
+
+    .w98-boot-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #88929A;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Stage 2: Authentic Windows 98 "Enter Network Password" Logon Dialog */
+    .w98-logon {
+      width: min(430px, calc(100vw - 24px));
+      background: var(--win-bg);
+      box-shadow: var(--bevel-out), 5px 6px 0 rgba(0, 0, 0, 0.38);
+      padding: 3px;
+      display: none;
+    }
+
+    #win98-intro.is-logon .w98-boot {
+      display: none;
+    }
+
+    #win98-intro.is-logon .w98-logon {
+      display: block;
+    }
+
+    .w98-logon-body {
+      padding: 14px 14px 12px;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) 76px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .w98-logon-icon {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .w98-logon-center {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .w98-logon-desc {
+      margin: 0 0 2px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #000;
+    }
+
+    .w98-field-row {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #000;
+    }
+
+    .w98-input {
+      height: 22px;
+      padding: 2px 6px;
+      background: #FFFFFF;
+      box-shadow: var(--bevel-in);
+      font-family: var(--ui);
+      font-size: 11.5px;
+      color: #000;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .w98-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #000;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .w98-check input {
+      margin: 0;
+      accent-color: #000080;
+    }
+
+    .w98-logon-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .w98-logon-btns .w-btn {
+      width: 100%;
+      height: 24px;
+      font-weight: 600;
+    }
+
+    .w98-logon-btns .w-btn.is-default {
+      outline: 1px solid #000000;
+      outline-offset: -1px;
+    }
+
+    .w98-logon-tip {
+      margin: 0;
+      padding: 5px 10px 4px;
+      border-top: 1px solid var(--win-shadow);
+      box-shadow: inset 0 1px 0 var(--win-light);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--win-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .w98-logon-body {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .w98-logon-icon {
+        display: none;
+      }
+
+      .w98-logon-btns {
+        flex-direction: row;
+        justify-content: flex-end;
+      }
+
+      .w98-logon-btns .w-btn {
+        width: 88px;
+      }
+    }
+
     /* ── OPTIONAL MINI-APP WINDOWS (closed by default on load) ── */
     .app-win {
       box-shadow: var(--bevel-out), 5px 7px 0 rgba(0, 0, 0, 0.36);
@@ -2297,6 +2632,100 @@
 <body>
   <audio id="myAudio" preload="metadata"></audio>
 
+  <!-- ═══ WINDOWS 98 BOOT & LOGON INTRO (triggers real user gesture for Winamp audio!) ═══ -->
+  <div id="win98-intro" role="dialog" aria-modal="true" aria-label="Welcome to ThuysMão 98">
+    <!-- Stage 1: BIOS POST Boot Screen -->
+    <div class="w98-boot" id="w98-boot">
+      <div>
+        <div class="w98-boot-head">
+          <div class="w98-bios-brand">
+            <span class="w98-bios-logo" aria-hidden="true">
+              <i style="background:#E53935;"></i><i style="background:#43A047;"></i>
+              <i style="background:#1E88E5;"></i><i style="background:#FDD835;"></i>
+            </span>
+            <span>ThuysMão BIOS v1.98 — (C) 2026 NTMG Corp.</span>
+          </div>
+          <span style="font-size:11px; color:#88929A;">Energy Star · 240Hz</span>
+        </div>
+
+        <div class="w98-boot-lines" id="w98-boot-lines">
+          <div class="w98-boot-line">Processor      : Reflex Mode · 1.23 @ 800 DPI (984 eDPI)</div>
+          <div class="w98-boot-line">Memory Test    : 65536K OK</div>
+          <div class="w98-boot-line ok">Detecting CS2  : FACEIT Level 10 (2,583 ELO) ... [OK]</div>
+          <div class="w98-boot-line ok">Detecting Prem : CS2 Premier 29,037 (S5) ...... [OK]</div>
+          <div class="w98-boot-line ok">Detecting Sound: Winamp 2.x Audio Deck ........ [READY]</div>
+          <div class="w98-boot-line accent">Loading THUYSMAO 98 Desktop...<span class="w98-boot-cursor"></span></div>
+        </div>
+      </div>
+
+      <div class="w98-boot-foot">
+        <div class="w98-boot-bar" aria-hidden="true"><div class="w98-boot-fill"></div></div>
+        <div class="w98-boot-hint">
+          <span>thuysmao.com · Vietnam (UTC+7)</span>
+          <span>Click or press Space to skip</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2: Classic Win98 Logon Dialog -->
+    <div class="w98-logon" id="w98-logon" role="document">
+      <div class="win-titlebar">
+        <div class="win-title-left">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="5.5" cy="8" r="3" fill="#FDD835" stroke="#000" stroke-width="1"/>
+            <path d="M8.5 8H14M12 8v2.2M13.5 8v1.6" stroke="#FDD835" stroke-width="1.5"/>
+          </svg>
+          <span>Welcome to ThuysMão 98</span>
+        </div>
+        <div class="win-ctrls">
+          <button type="button" class="win-ctrl close" id="w98-logon-close" title="Enter silently">×</button>
+        </div>
+      </div>
+
+      <div class="w98-logon-body">
+        <svg class="w98-logon-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="6" width="32" height="24" fill="#C0C0C0" stroke="#000" stroke-width="2"/>
+          <rect x="6" y="9" width="26" height="18" fill="#008080" stroke="#404040" stroke-width="1.5"/>
+          <rect x="11" y="30" width="16" height="4" fill="#808080" stroke="#000" stroke-width="1.5"/>
+          <rect x="7" y="34" width="24" height="4" fill="#C0C0C0" stroke="#000" stroke-width="1.5"/>
+          <circle cx="34" cy="28" r="7" fill="#FACC15" stroke="#000" stroke-width="2"/>
+          <circle cx="32.5" cy="28" r="2.2" fill="#2E6F73" stroke="#000" stroke-width="1"/>
+          <path d="M34 35v9h4v-3h2v-3h-2v-3" fill="#FACC15" stroke="#000" stroke-width="1.6"/>
+        </svg>
+
+        <div class="w98-logon-center">
+          <p class="w98-logon-desc">Type a user name and password to log on to <strong>ThuysMão 98</strong>.</p>
+          <div class="w98-field-row">
+            <span><u>U</u>ser name:</span>
+            <span class="w98-input">ThuysMão</span>
+          </div>
+          <div class="w98-field-row">
+            <span><u>P</u>assword:</span>
+            <span class="w98-input">••••••••</span>
+          </div>
+          <div class="w98-field-row">
+            <span><u>D</u>omain:</span>
+            <span class="w98-input">thuysmao.com</span>
+          </div>
+          <label class="w98-check">
+            <input type="checkbox" id="w98-play-music" checked>
+            <span>Play background music (Winamp)</span>
+          </label>
+        </div>
+
+        <div class="w98-logon-btns">
+          <button type="button" class="w-btn is-default" id="w98-logon-ok">OK</button>
+          <button type="button" class="w-btn" id="w98-logon-cancel">Cancel</button>
+        </div>
+      </div>
+
+      <p class="w98-logon-tip">
+        <span>Enter / OK: vào desktop &amp; phát nhạc</span>
+        <span>Esc: vào im lặng</span>
+      </p>
+    </div>
+  </div>
+
   <main class="desktop" id="desktop">
     <!-- Far-Left Pixel Desktop Icons -->
     <nav class="desk-icons" aria-label="Biểu tượng màn hình">
@@ -2467,7 +2896,7 @@
                 <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#1B2838"/><circle cx="10" cy="6" r="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="6" cy="11" r="1.6" fill="#fff"/></svg>
                 <span>Steam Main</span>
               </a>
-              <a href="https://steamcommunity.com/profiles/76561198755713182" target="_blank" rel="noopener noreferrer" class="w-btn">
+              <a href="https://steamcommunity.com/profiles/76561198601262868" target="_blank" rel="noopener noreferrer" class="w-btn">
                 <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#2A475E"/><circle cx="10" cy="6" r="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="6" cy="11" r="1.6" fill="#fff"/></svg>
                 <span>Steam 2nd</span>
               </a>
@@ -2933,6 +3362,7 @@
       <button type="button" class="sm-item" id="sm-clip-btn">Play Highlight Clip</button>
       <button type="button" class="sm-item" id="sm-desk-theme">Toggle Teal / Night Desk</button>
       <button type="button" class="sm-item" id="sm-reset-btn">Reset Window Positions</button>
+      <button type="button" class="sm-item" id="sm-logoff-btn">Log Off ThuysMão...</button>
       <div class="sm-sep"></div>
       <a class="sm-item" href="./index-esports.html?skipIntro=1">Open Esports HUD</a>
       <a class="sm-item" href="./index-bento.html?skipIntro=1">Open Bento</a>
@@ -3278,8 +3708,97 @@
         new MutationObserver(syncCount).observe(connCountEl, { childList: true, characterData: true, subtree: true });
       }
 
-      // 5. Winamp EQ animation synced with #myAudio play/pause + random bar delays
+      // 0. Windows 98 Boot -> Logon Intro (direct OK/Enter click guarantees Winamp autoplay!)
+      var introEl = document.getElementById('win98-intro');
+      var bootLines = Array.from(document.querySelectorAll('#w98-boot-lines .w98-boot-line'));
+      var playMusicCheck = document.getElementById('w98-play-music');
       var audio = document.getElementById('myAudio');
+      var introTimers = [];
+      var introStage = 'boot'; // boot | logon | done
+
+      var params = new URLSearchParams(window.location.search);
+      var isSearchBot = /bot|crawl|spider|google|bing|slurp|duckduck|baidu|yandex|applebot|facebookexternalhit|discordbot|twitterbot|linkedinbot|whatsapp|telegrambot|lighthouse|headless/i.test(navigator.userAgent || '');
+      var skipIntro = isSearchBot || params.get('skipIntro') === '1';
+
+      function clearIntroTimers() {
+        introTimers.forEach(function (t) { clearTimeout(t); });
+        introTimers = [];
+      }
+
+      function showLogonDialog() {
+        clearIntroTimers();
+        introStage = 'logon';
+        introEl?.classList.remove('is-done', 'is-leaving');
+        introEl?.classList.add('is-logon');
+        document.getElementById('w98-logon-ok')?.focus();
+      }
+
+      function finishIntro(shouldPlay) {
+        if (introStage === 'done') return;
+        clearIntroTimers();
+        introStage = 'done';
+        if (shouldPlay && audio) {
+          if (!audio.src && window.startMusicWithRandom) {
+            window.startMusicWithRandom();
+          } else {
+            audio.play().catch(function () {});
+          }
+        }
+        if (introEl) {
+          introEl.classList.add('is-leaving');
+          introTimers.push(setTimeout(function () { introEl.classList.add('is-done'); }, 250));
+        }
+      }
+
+      if (introEl) {
+        document.getElementById('w98-boot')?.addEventListener('click', showLogonDialog);
+        document.getElementById('w98-logon-ok')?.addEventListener('click', function () {
+          finishIntro(!!(playMusicCheck ? playMusicCheck.checked : true));
+        });
+        document.getElementById('w98-logon-cancel')?.addEventListener('click', function () { finishIntro(false); });
+        document.getElementById('w98-logon-close')?.addEventListener('click', function () { finishIntro(false); });
+      }
+
+      if (skipIntro || !introEl) {
+        introStage = 'done';
+        introEl?.classList.add('is-done');
+      } else {
+        bootLines.forEach(function (line, idx) {
+          introTimers.push(setTimeout(function () { line.classList.add('show'); }, 80 + idx * 190));
+        });
+        introTimers.push(setTimeout(showLogonDialog, 1450));
+      }
+
+      document.getElementById('sm-logoff-btn')?.addEventListener('click', function () {
+        closeStartMenu();
+        if (audio && !audio.paused) audio.pause();
+        showLogonDialog();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (introStage === 'boot') {
+          if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') {
+            e.preventDefault();
+            showLogonDialog();
+          }
+        } else if (introStage === 'logon') {
+          var target = e.target;
+          var isBtn = !!(target && target.closest && target.closest('button'));
+          var isInput = !!(target && target.tagName === 'INPUT');
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            finishIntro(false);
+          } else if (e.key === 'Enter' && !isBtn) {
+            e.preventDefault();
+            finishIntro(!!(playMusicCheck ? playMusicCheck.checked : true));
+          } else if (e.key === ' ' && !isBtn && !isInput) {
+            e.preventDefault();
+            finishIntro(!!(playMusicCheck ? playMusicCheck.checked : true));
+          }
+        }
+      });
+
+      // 5. Winamp EQ animation synced with #myAudio play/pause + random bar delays
       var eq = document.getElementById('wa-eq');
       if (eq) {
         Array.from(eq.querySelectorAll('i')).forEach(function (bar, i) {
@@ -3300,14 +3819,24 @@
         syncVolPct();
       }
 
-      // Auto-play music on page open (falls back to first user interaction if browser blocks autoplay)
-      window.addEventListener('load', function () {
-        if (!audio) return;
+      // Fallback autoplay only when ?skipIntro=1 bypassed the Win98 Logon dialog
+      (function setupAutoplayFallback() {
+        if (!audio || !skipIntro) return;
+        var bitrateEl = document.querySelector('.wa-bitrate');
+        var defaultBitrate = bitrateEl ? bitrateEl.textContent : '128k · ST';
+        var unlocked = false;
+
         var cleanupUnlock = function () {
-          document.removeEventListener('pointerdown', unlockAutoplay);
-          document.removeEventListener('keydown', unlockAutoplay);
+          unlocked = true;
+          document.removeEventListener('click', unlockAutoplay, true);
+          document.removeEventListener('pointerdown', unlockAutoplay, true);
+          document.removeEventListener('touchend', unlockAutoplay, true);
+          document.removeEventListener('keydown', unlockAutoplay, true);
+          if (bitrateEl) bitrateEl.textContent = defaultBitrate;
         };
+
         var unlockAutoplay = function (e) {
+          if (unlocked) return;
           if (e && e.target && e.target.closest('#playPauseBtn, #footer-vinyl, #randomBtn, #desk-clip-btn, #sm-clip-btn, #exp-play-clip')) {
             cleanupUnlock();
             return;
@@ -3316,28 +3845,38 @@
             cleanupUnlock();
             return;
           }
-          if (audio.paused) {
-            audio.play().catch(function () {});
-          }
-          cleanupUnlock();
-        };
-        audio.addEventListener('play', cleanupUnlock, { once: true });
-
-        var startNow = function () {
           if (!audio.src && window.startMusicWithRandom) {
             window.startMusicWithRandom();
+          } else if (audio.paused) {
+            audio.play().catch(function () {});
+          }
+          if (!audio.paused) cleanupUnlock();
+        };
+
+        audio.addEventListener('play', cleanupUnlock, { once: true });
+
+        var tryStart = function () {
+          if (unlocked || !audio.paused) return;
+          if (!audio.src) {
+            if (window.startMusicWithRandom) window.startMusicWithRandom();
             return;
           }
           var p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(function () {
-              document.addEventListener('pointerdown', unlockAutoplay);
-              document.addEventListener('keydown', unlockAutoplay);
+          if (p && typeof p.then === 'function') {
+            p.then(cleanupUnlock).catch(function () {
+              if (bitrateEl && !unlocked) bitrateEl.textContent = 'CLICK FOR AUDIO';
             });
           }
         };
-        startNow();
-      });
+
+        document.addEventListener('click', unlockAutoplay, { capture: true, passive: true });
+        document.addEventListener('pointerdown', unlockAutoplay, { capture: true, passive: true });
+        document.addEventListener('touchend', unlockAutoplay, { capture: true, passive: true });
+        document.addEventListener('keydown', unlockAutoplay, { capture: true, passive: true });
+
+        setTimeout(tryStart, 50);
+        window.addEventListener('load', tryStart, { once: true });
+      })();
 
       // 6. Config Copy Buttons (single source of truth: THUYSMAO_CONFIG)
       var cfg = window.THUYSMAO_CONFIG;
